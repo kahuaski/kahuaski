@@ -1,0 +1,32 @@
+@theme {
+  /* Font families */
+  --font-family-primary: "Inter", "Roboto", sans-serif;
+  --font-family-mono: "Fira Code", monospace;
+  /* Font sizes */
+  --font-xxs: 0.5rem;
+  --font-xs: 0.75rem;
+  --font-sm: 0.875rem;
+  --font-md: 1rem;
+  --font-lg: 1.125rem;
+  --font-xl: 1.25rem;
+  --font-2xl: 1.5rem;
+  --font-3xl: 2rem;
+  --font-4xl: 2.5rem;
+  --font-xs-px: 12px;
+  --font-sm-px: 14px;
+  --font-md-px: 16px;
+  --font-lg-px: 18px;
+  --font-xl-px: 20px;
+  --font-2xl-px: 24px;
+  --font-3xl-px: 32px;
+  --font-4xl-px: 40px;
+  /* Weights */
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  /* Line heights */
+  --line-tight: 1.1;
+  --line-normal: 1.4;
+  --line-loose: 1.7;
+}
