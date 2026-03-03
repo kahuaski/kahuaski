@@ -1,0 +1,54 @@
+---
+---
+<nav class="nav">
+	<div class="brand">
+		<a href="/">Kahuaski</a>
+	</div>
+
+	<button id="nav-toggle" class="mobile-toggle" aria-label="Mostrar menú">
+		☰
+	</button>
+
+	<div class="links" id="desktop-links">
+		<a href="/">Home</a>
+		<a href="/servicios">Servicios</a>
+		<a href="/acerca-de-mi">Acerca de mi</a>
+		<a href="/contactos">Contactos</a>
+	</div>
+
+	<div class="mobile-menu" id="mobile-menu" hidden>
+		<a href="/">Home</a>
+		<a href="/servicios">Servicios</a>
+		<a href="/acerca-de-mi">Acerca de mi</a>
+		<a href="/contactos">Contactos</a>
+	</div>
+
+	<style>
+		.nav{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1rem;border-bottom:1px solid #eee;background:#fff}
+		.brand a{font-weight:700;text-decoration:none;color:#111}
+		.links{display:flex;gap:1rem}
+		.links a,.mobile-menu a{color:#111;text-decoration:none;padding:0.25rem 0.5rem;border-radius:4px}
+		.links a:hover,.mobile-menu a:hover{background:#f3f4f6}
+		.mobile-toggle{display:none;background:transparent;border:0;font-size:1.25rem}
+		.mobile-menu{display:none;flex-direction:column;gap:0.5rem}
+		@media (max-width:720px){
+			.links{display:none}
+			.mobile-toggle{display:block}
+			.mobile-menu[hidden]{display:none}
+			.mobile-menu.open{display:flex}
+		}
+	</style>
+
+	<script is:inline>
+		const toggle = document.getElementById('nav-toggle');
+		const menu = document.getElementById('mobile-menu');
+		if(toggle && menu){
+			toggle.addEventListener('click', ()=>{
+				const isHidden = menu.hasAttribute('hidden');
+				if(isHidden){ menu.removeAttribute('hidden'); menu.classList.add('open'); }
+				else { menu.setAttribute('hidden',''); menu.classList.remove('open'); }
+			});
+		}
+	</script>
+</nav>
+
