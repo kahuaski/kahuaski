@@ -22123,3 +22123,33 @@ atlascode\atlascode-rovodev-bin\0.13.47\atlassian_cli_rovodev.exe atlassian-exp 
 2026-03-02 22:46:37.717 | 36856 (36856) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\a65e15f70eb4acfddc927cd8fa19ed6f\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
 2026-03-02 22:46:45.130 | 38648 (38648) | DEBUG    | Running periodic git-ai stats collection
 2026-03-02 22:46:45.131 | 38648 (38648) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\ca35bf0aad60b92d0594b852e9b0950c\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:47:07.976 | 36856 (36856) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:47:07.977 | 36856 (36856) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\a65e15f70eb4acfddc927cd8fa19ed6f\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:47:15.543 | 38648 (38648) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:47:15.545 | 38648 (38648) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\ca35bf0aad60b92d0594b852e9b0950c\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:47:38.400 | 36856 (36856) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:47:38.402 | 36856 (36856) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\a65e15f70eb4acfddc927cd8fa19ed6f\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:47:46.095 | 38648 (38648) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:47:46.096 | 38648 (38648) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\ca35bf0aad60b92d0594b852e9b0950c\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:48:08.853 | 36856 (36856) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:48:08.856 | 36856 (36856) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\a65e15f70eb4acfddc927cd8fa19ed6f\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:48:17.309 | 38648 (38648) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:48:17.315 | 38648 (38648) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\ca35bf0aad60b92d0594b852e9b0950c\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:48:41.205 | 36856 (36856) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:48:41.207 | 36856 (36856) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\a65e15f70eb4acfddc927cd8fa19ed6f\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:48:49.955 | 38648 (38648) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:48:49.957 | 38648 (38648) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\ca35bf0aad60b92d0594b852e9b0950c\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:49:12.264 | 36856 (36856) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:49:12.265 | 36856 (36856) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\a65e15f70eb4acfddc927cd8fa19ed6f\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:49:20.853 | 38648 (38648) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:49:20.855 | 38648 (38648) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\ca35bf0aad60b92d0594b852e9b0950c\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:49:42.665 | 36856 (36856) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:49:42.666 | 36856 (36856) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\a65e15f70eb4acfddc927cd8fa19ed6f\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:49:51.168 | 38648 (38648) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:49:51.169 | 38648 (38648) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\ca35bf0aad60b92d0594b852e9b0950c\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:50:12.960 | 36856 (36856) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:50:12.961 | 36856 (36856) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\a65e15f70eb4acfddc927cd8fa19ed6f\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:50:21.382 | 38648 (38648) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:50:21.383 | 38648 (38648) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\ca35bf0aad60b92d0594b852e9b0950c\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
+2026-03-02 22:50:43.596 | 36856 (36856) | DEBUG    | Running periodic git-ai stats collection
+2026-03-02 22:50:43.597 | 36856 (36856) | DEBUG    | Using bundled v2 Git-AI for stats-delta: c:\Users\dcahuasqui\AppData\Roaming\Code\User\workspaceStorage\a65e15f70eb4acfddc927cd8fa19ed6f\atlassian.atlascode\atlascode-rovodev-bin\0.13.47\git-ai\v2\git-ai.exe
