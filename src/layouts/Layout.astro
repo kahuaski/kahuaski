@@ -1,10 +1,11 @@
 ---
 import "../styles/tailwind.css";
 import NavBar from "../shared/NavBar.astro";
+import Footer from "../components/sections/Footer.astro";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es" class="scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -12,20 +13,19 @@ import NavBar from "../shared/NavBar.astro";
 		<link rel="icon" type="image/svg+xml" href="/kahuaski.ico" />
 		<link rel="shortcut icon" href="/kahuaski.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Ruray Kahuaski | Software Engineer | Fintech & E-commerce Expert</title>
-		<meta name="description" content="Ruray Kahuaski: Experto en Ingeniería de Software aplicado a Fintech y E-commerce. Soluciones de score crediticio y dropshipping de alto rendimiento." />
+		<title>Ruray Kahuaski | Ingeniería de Software | Fintech & E-commerce</title>
+		<meta name="description" content="Digitalizamos procesos financieros y comerciales con software a medida. Sistemas Web, Apps Móviles y Landing Pages de alta conversión. Especialistas en Score Crediticio, Dashboards y ERPs." />
 		<link rel="canonical" href="https://ruraykahuaski.com" />
-		<meta property="og:title" content="Ruray Kahuaski | Software Engineer" />
-		<meta property="og:description" content="Especialista en Fintech y E-commerce." />
+		<meta property="og:title" content="Ruray Kahuaski | Ingeniería de Software" />
+		<meta property="og:description" content="Digitalizamos procesos financieros y comerciales con software a medida." />
 		<meta property="og:url" content="https://ruraykahuaski.com" />
 		<meta property="og:type" content="website" />
 	</head>
-	<body class="min-h-screen bg-white text-slate-900 antialiased font-sans">
+	<body class="min-h-screen bg-slate-950 text-slate-100 antialiased font-sans">
 		<NavBar />
 		<main>
 			<slot />
 		</main>
+		<Footer />
 	</body>
 </html>
-
-<!-- Global styles are handled by Tailwind; removed inline styles -->

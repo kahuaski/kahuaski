@@ -1,0 +1,143 @@
+---
+/**
+ * Portfolio / Case Studies — Problema → Solución → Resultado.
+ */
+
+const cases = [
+  {
+    category: "Fintech / Banking",
+    title: "Plataforma de Score Crediticio",
+    client: "Entidad Financiera Nacional",
+    image: "/banner.png",
+    problem:
+      "Proceso manual de evaluación crediticia que tomaba 48h por solicitud, con alta tasa de error humano y pérdida de clientes.",
+    solution:
+      "Sistema web con motor de scoring automatizado (Java + React), integración con centrales de riesgo y dashboard de gestión en tiempo real.",
+    results: [
+      { metric: "Tiempo de evaluación", value: "48h → 3min" },
+      { metric: "Precisión del scoring", value: "+34%" },
+      { metric: "Clientes procesados/mes", value: "5x más" },
+    ],
+    techs: ["Java", "React", "PostgreSQL", "JasperReports"],
+  },
+  {
+    category: "E-commerce",
+    title: "Sistema de Gestión de Inventario",
+    client: "Cadena Retail Regional",
+    image: "/banner1.png",
+    problem:
+      "Descontrol de inventario entre 12 sucursales, pérdidas por sobrestock y quiebres de stock frecuentes.",
+    solution:
+      "ERP web con sincronización en tiempo real, predicción de demanda y alertas automáticas. App móvil para auditorías de inventario.",
+    results: [
+      { metric: "Reducción de pérdidas", value: "-42%" },
+      { metric: "Quiebres de stock", value: "-68%" },
+      { metric: "ROI en 6 meses", value: "320%" },
+    ],
+    techs: ["Node.js", "React", "MongoDB", "React Native"],
+  },
+  {
+    category: "Fintech / Banking",
+    title: "Dashboard Analítico de Cobranzas",
+    client: "Microfinanciera",
+    image: "/banner.png",
+    problem:
+      "Sin visibilidad sobre la cartera morosa. Los gestores trabajaban con listas en Excel y no priorizaban correctamente.",
+    solution:
+      "Dashboard con segmentación automática de cartera, asignación inteligente de gestores y reportes diarios automáticos.",
+    results: [
+      { metric: "Recuperación de cartera", value: "+28%" },
+      { metric: "Productividad de gestores", value: "+45%" },
+      { metric: "Tiempo de reportes", value: "4h → 0" },
+    ],
+    techs: ["Java", "React", "Oracle", "Cloud Run"],
+  },
+];
+---
+
+<section id="portafolio" class="bg-white py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-6">
+    <!-- Header -->
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold uppercase tracking-widest text-red-600">Portafolio</span>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+        Casos de éxito <span class="text-red-600">reales</span>
+      </h2>
+      <p class="mt-4 text-lg text-slate-600">
+        No solo mostramos pantallas. Cada caso cuenta el problema, la solución y los resultados medibles.
+      </p>
+    </div>
+
+    <!-- Cases -->
+    <div class="mt-16 space-y-20">
+      {cases.map((c, idx) => (
+        <article
+          class:list={[
+            "grid items-center gap-12 lg:grid-cols-2",
+            idx % 2 !== 0 && "lg:[direction:rtl] lg:[&>*]:direction-ltr",
+          ]}
+        >
+          <!-- Image -->
+          <div class="relative overflow-hidden rounded-2xl shadow-2xl">
+            <img
+              src={c.image}
+              alt={c.title}
+              class="h-64 w-full object-cover sm:h-80"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <span class="absolute bottom-4 left-4 rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white">
+              {c.category}
+            </span>
+          </div>
+
+          <!-- Content -->
+          <div>
+            <span class="text-sm font-medium text-slate-500">{c.client}</span>
+            <h3 class="mt-1 text-2xl font-bold text-slate-900">{c.title}</h3>
+
+            <div class="mt-6 space-y-4">
+              <div>
+                <h4 class="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-red-600">
+                  <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                  Problema
+                </h4>
+                <p class="mt-1 text-sm text-slate-600">{c.problem}</p>
+              </div>
+
+              <div>
+                <h4 class="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-red-600">
+                  <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+                  Solución
+                </h4>
+                <p class="mt-1 text-sm text-slate-600">{c.solution}</p>
+              </div>
+
+              <div>
+                <h4 class="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-emerald-600">
+                  <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Resultados
+                </h4>
+                <div class="mt-2 flex flex-wrap gap-3">
+                  {c.results.map((r) => (
+                    <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-center">
+                      <span class="block text-lg font-bold text-emerald-700">{r.value}</span>
+                      <span class="text-xs text-emerald-600">{r.metric}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <!-- Tech pills -->
+            <div class="mt-6 flex flex-wrap gap-2">
+              {c.techs.map((t) => (
+                <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">{t}</span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

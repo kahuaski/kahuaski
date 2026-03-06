@@ -1,0 +1,62 @@
+---
+/**
+ * Contact Section — wraps the React ContactForm island.
+ */
+import ContactForm from "../react/ContactForm";
+---
+
+<section id="contacto" class="relative overflow-hidden bg-slate-950 py-24 sm:py-32">
+  <!-- Gradient orbs -->
+  <div class="pointer-events-none absolute -right-32 top-16 h-80 w-80 rounded-full bg-red-600/10 blur-3xl"></div>
+  <div class="pointer-events-none absolute -left-32 bottom-16 h-80 w-80 rounded-full bg-orange-600/10 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-6">
+    <div class="grid items-start gap-16 lg:grid-cols-2">
+      <!-- Left: info -->
+      <div>
+        <span class="text-sm font-semibold uppercase tracking-widest text-red-400">Contacto</span>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          ¿Listo para <span class="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">digitalizar</span> tu negocio?
+        </h2>
+        <p class="mt-4 text-lg text-slate-400">
+          Cuéntanos tu problema y te proponemos la mejor solución técnica con un presupuesto claro.
+        </p>
+
+        <div class="mt-10 space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-red-500/10 text-red-400">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-white">Email</h4>
+              <p class="mt-1 text-sm text-slate-400">contacto@ruraykahuaski.com</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-red-500/10 text-red-400">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-white">Tiempo de respuesta</h4>
+              <p class="mt-1 text-sm text-slate-400">Menos de 24 horas hábiles</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-red-500/10 text-red-400">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-white">Ubicación</h4>
+              <p class="mt-1 text-sm text-slate-400">Otavalo-Ecuador - Trabajo remoto disponible</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <ContactForm client:visible />
+    </div>
+  </div>
+</section>
