@@ -20,67 +20,172 @@ const initialForm: FormData = {
   message: "",
 };
 
-const serviceOptions = [
-  { value: "", label: "Selecciona un servicio" },
-  { value: "landing", label: "Landing Page de alta conversión" },
-  { value: "sistema-web", label: "Sistema Web / Dashboard / ERP" },
-  { value: "app-movil", label: "App Móvil (iOS / Android)" },
-  { value: "consultoria", label: "Consultoría técnica" },
-  { value: "otro", label: "Otro" },
-];
+const WHATSAPP_NUMBER = "593963352763";
+const CONTACT_EMAIL = "contacto@ruraykahuaski.com";
 
-const budgetOptions = [
-  { value: "", label: "Presupuesto estimado" },
-  { value: "< S/ 3,000", label: "< S/ 3,000" },
-  { value: "S/ 3,000 – S/ 10,000", label: "S/ 3,000 – S/ 10,000" },
-  { value: "S/ 10,000 – S/ 30,000", label: "S/ 10,000 – S/ 30,000" },
-  { value: "> S/ 30,000", label: "> S/ 30,000" },
-  { value: "Por definir", label: "Por definir" },
-];
+const copy = {
+  es: {
+    heading: "Solicitar cotización",
+    subheading: "4 datos rápidos para entender tu proyecto y responderte en menos de 24h.",
+    name: "Nombre completo",
+    email: "Email",
+    service: "Tipo de proyecto",
+    message: "Cuéntame tu proyecto",
+    placeholder: "Objetivo, plazos o enlace de referencia...",
+    showOptional: "+ Agregar empresa, teléfono o presupuesto (opcional)",
+    hideOptional: "− Ocultar detalles opcionales",
+    company: "Empresa",
+    phone: "Teléfono / WhatsApp",
+    budget: "Presupuesto estimado",
+    submit: "Enviar solicitud por WhatsApp",
+    footer: "Trato directo · Se abrirá WhatsApp con tu resumen listo para enviar.",
+    sentTitle: "¡Resumen listo para enviar!",
+    sentBody:
+      "Si WhatsApp no se abrió automáticamente, usa uno de estos accesos directos para enviarme tu solicitud ahora mismo:",
+    openWhatsApp: "Abrir WhatsApp",
+    openEmail: "Enviar por Email",
+    editAgain: "Editar solicitud",
+    services: [
+      { value: "", label: "Selecciona un servicio" },
+      { value: "Sistema Web / SaaS / E-commerce", label: "Sistema Web / SaaS / E-commerce" },
+      { value: "Cloud AWS / Terraform / Agentes IA", label: "Cloud AWS / Terraform / Agentes IA" },
+      { value: "Landing Page / SEO & Indexación", label: "Landing Page / SEO & Indexación" },
+      { value: "App Móvil (iOS / Android)", label: "App Móvil (iOS / Android)" },
+      { value: "Arquitectura / QA (k6) / Scrum", label: "Arquitectura / QA (k6) / Scrum" },
+    ],
+    budgets: [
+      { value: "", label: "Presupuesto estimado" },
+      { value: "< $1,000 USD", label: "< $1,000 USD" },
+      { value: "$1,000 – $3,000 USD", label: "$1,000 – $3,000 USD" },
+      { value: "$3,000 – $10,000 USD", label: "$3,000 – $10,000 USD" },
+      { value: "> $10,000 USD", label: "> $10,000 USD" },
+      { value: "Por definir", label: "Por definir" },
+    ],
+  },
+  en: {
+    heading: "Request a Quote",
+    subheading: "4 quick details so I can understand your scope and reply within 24h.",
+    name: "Full name",
+    email: "Work email",
+    service: "Project type",
+    message: "Tell me about your project",
+    placeholder: "Goals, timeline, or reference link...",
+    showOptional: "+ Add company, phone, or budget (optional)",
+    hideOptional: "− Hide optional details",
+    company: "Company",
+    phone: "Phone / WhatsApp",
+    budget: "Estimated budget",
+    submit: "Send inquiry via WhatsApp",
+    footer: "Direct senior-engineer contact · Opens WhatsApp with your summary pre-filled.",
+    sentTitle: "Summary ready to send!",
+    sentBody:
+      "If WhatsApp didn't open automatically, use one of these direct channels to send your request right away:",
+    openWhatsApp: "Open WhatsApp",
+    openEmail: "Send via Email",
+    editAgain: "Edit inquiry",
+    services: [
+      { value: "", label: "Select a service" },
+      { value: "Web App / SaaS / E-commerce", label: "Web App / SaaS / E-commerce" },
+      { value: "AWS Cloud / Terraform / AI Agents", label: "AWS Cloud / Terraform / AI Agents" },
+      { value: "High-Speed Website / Technical SEO", label: "High-Speed Website / Technical SEO" },
+      { value: "Mobile App (iOS / Android)", label: "Mobile App (iOS / Android)" },
+      { value: "Architecture / k6 QA / Scrum", label: "Architecture / k6 QA / Scrum" },
+    ],
+    budgets: [
+      { value: "", label: "Estimated budget" },
+      { value: "< $1,000 USD", label: "< $1,000 USD" },
+      { value: "$1,000 – $3,000 USD", label: "$1,000 – $3,000 USD" },
+      { value: "$3,000 – $10,000 USD", label: "$3,000 – $10,000 USD" },
+      { value: "> $10,000 USD", label: "> $10,000 USD" },
+      { value: "TBD", label: "To be defined" },
+    ],
+  },
+} as const;
 
-function computeLeadScore(data: FormData): number {
-  let score = 0;
-  if (data.company) score += 20;
-  if (data.email.includes("@") && !data.email.includes("gmail") && !data.email.includes("hotmail")) score += 15; // corporate email
-  if (data.phone) score += 10;
-  if (data.service === "sistema-web") score += 25;
-  else if (data.service === "app-movil") score += 20;
-  else if (data.service === "landing") score += 10;
-  else if (data.service === "consultoria") score += 15;
-  if (data.budget === "> S/ 30,000") score += 30;
-  else if (data.budget === "S/ 10,000 – S/ 30,000") score += 20;
-  else if (data.budget === "S/ 3,000 – S/ 10,000") score += 10;
-  if (data.message.length > 50) score += 10;
-  return Math.min(100, score);
+function buildSummaryText(form: FormData, lang: "es" | "en"): string {
+  const lines =
+    lang === "en"
+      ? [
+          "Hi Diego, I'd like to request a quote from ruraykahuaski.com:",
+          `- Name: ${form.name}`,
+          `- Email: ${form.email}`,
+          form.service ? `- Project: ${form.service}` : "",
+          form.company ? `- Company: ${form.company}` : "",
+          form.phone ? `- Phone: ${form.phone}` : "",
+          form.budget ? `- Budget: ${form.budget}` : "",
+          form.message ? `- Details: ${form.message}` : "",
+        ]
+      : [
+          "Hola Diego, solicito una cotización desde ruraykahuaski.com:",
+          `- Nombre: ${form.name}`,
+          `- Email: ${form.email}`,
+          form.service ? `- Proyecto: ${form.service}` : "",
+          form.company ? `- Empresa: ${form.company}` : "",
+          form.phone ? `- Teléfono: ${form.phone}` : "",
+          form.budget ? `- Presupuesto: ${form.budget}` : "",
+          form.message ? `- Detalle: ${form.message}` : "",
+        ];
+  return lines.filter(Boolean).join("\n");
 }
 
-export default function ContactForm() {
+export default function ContactForm({ lang = "es" }: { lang?: "es" | "en" }) {
+  const t = copy[lang];
   const [form, setForm] = useState<FormData>(initialForm);
+  const [showOptional, setShowOptional] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const update = (field: keyof FormData, value: string) =>
     setForm((prev) => ({ ...prev, [field]: value }));
 
+  const summary = buildSummaryText(form, lang);
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
+  const emailSubject =
+    lang === "en"
+      ? `Project Inquiry — ${form.name || "Portfolio"}`
+      : `Cotización de Proyecto — ${form.name || "Portafolio"}`;
+  const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(summary)}`;
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    // In production, send to API / email service
-    const score = computeLeadScore(form);
-    console.log("Lead Score:", score, "Data:", form);
     setSubmitted(true);
+    window.open(whatsappHref, "_blank", "noopener,noreferrer");
   };
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-emerald-200 bg-emerald-50 p-10 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
-          <svg className="h-8 w-8 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <div role="status" aria-live="polite" className="mx-auto w-full max-w-lg rounded-2xl border border-gold/40 bg-onyx-soft p-6 text-center shadow-2xl sm:p-10">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold/30 bg-gold/10">
+          <svg className="h-8 w-8 text-gold-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="mt-4 text-xl font-bold text-emerald-900">¡Mensaje enviado!</h3>
-        <p className="mt-2 text-sm text-emerald-700">
-          Revisaremos tu solicitud y te contactaremos en menos de 24 horas hábiles.
-        </p>
+        <h3 className="mt-4 text-xl font-bold text-ivory">{t.sentTitle}</h3>
+        <p className="mt-2 text-sm text-ivory/75">{t.sentBody}</p>
+
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#1EBE5D]"
+          >
+            {t.openWhatsApp}
+          </a>
+          <a
+            href={mailtoHref}
+            className="inline-flex items-center justify-center rounded-xl border border-gold/40 bg-onyx px-5 py-3 text-sm font-bold text-ivory transition hover:border-gold hover:text-gold-light"
+          >
+            {t.openEmail}
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setSubmitted(false)}
+          className="mt-5 text-xs font-semibold text-ivory/60 underline transition hover:text-gold-light"
+        >
+          {t.editAgain}
+        </button>
       </div>
     );
   }
@@ -88,49 +193,61 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto max-w-lg space-y-5 rounded-2xl border border-white/10 bg-slate-900/80 p-6 shadow-2xl backdrop-blur sm:p-8"
+      className="mx-auto w-full max-w-lg space-y-5 rounded-2xl border border-white/10 bg-onyx-soft p-4 shadow-2xl sm:p-8"
     >
-      <h3 className="text-lg font-bold text-white">Solicitar cotización</h3>
-      <p className="text-sm text-slate-400">
-        Cuéntanos sobre tu proyecto y te responderemos con una propuesta personalizada.
-      </p>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Input label="Nombre completo" value={form.name} onChange={(v) => update("name", v)} required />
-        <Input label="Empresa" value={form.company} onChange={(v) => update("company", v)} />
+      <div>
+        <h3 className="text-lg font-bold text-ivory">{t.heading}</h3>
+        <p className="mt-1 text-sm text-ivory/65">{t.subheading}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Input label="Email" type="email" value={form.email} onChange={(v) => update("email", v)} required />
-        <Input label="Teléfono" type="tel" value={form.phone} onChange={(v) => update("phone", v)} />
+        <Input id="contact-name" label={t.name} value={form.name} onChange={(v) => update("name", v)} required />
+        <Input id="contact-email" label={t.email} type="email" value={form.email} onChange={(v) => update("email", v)} required />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Select label="Servicio" options={serviceOptions} value={form.service} onChange={(v) => update("service", v)} />
-        <Select label="Presupuesto" options={budgetOptions} value={form.budget} onChange={(v) => update("budget", v)} />
+      <Select id="contact-service" label={t.service} options={t.services} value={form.service} onChange={(v) => update("service", v)} />
+
+      <div>
+        <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-ivory/85">{t.message}</label>
+        <textarea
+          id="contact-message"
+          rows={3}
+          value={form.message}
+          onChange={(e) => update("message", e.target.value)}
+          className="w-full resize-none rounded-xl border border-white/10 bg-onyx px-4 py-3 text-sm text-ivory placeholder-ivory/40 outline-none transition focus:border-gold focus:ring-1 focus:ring-gold"
+          placeholder={t.placeholder}
+        />
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-slate-300">Cuéntanos tu proyecto</label>
-        <textarea
-          rows={4}
-          value={form.message}
-          onChange={(e) => update("message", e.target.value)}
-          className="w-full resize-none rounded-xl border border-white/10 bg-slate-800/60 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-red-500 focus:ring-1 focus:ring-red-500"
-          placeholder="Describe brevemente lo que necesitas..."
-        />
+        <button
+          type="button"
+          aria-expanded={showOptional}
+          onClick={() => setShowOptional((v) => !v)}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-light transition hover:text-gold"
+        >
+          <span>{showOptional ? t.hideOptional : t.showOptional}</span>
+        </button>
+
+        {showOptional && (
+          <div className="mt-4 space-y-4 rounded-xl border border-white/10 bg-onyx/70 p-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Input id="contact-company" label={t.company} value={form.company} onChange={(v) => update("company", v)} />
+              <Input id="contact-phone" label={t.phone} type="tel" value={form.phone} onChange={(v) => update("phone", v)} />
+            </div>
+            <Select id="contact-budget" label={t.budget} options={t.budgets} value={form.budget} onChange={(v) => update("budget", v)} />
+          </div>
+        )}
       </div>
 
       <button
         type="submit"
-        className="w-full rounded-xl bg-gradient-to-r from-red-500 to-orange-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-500/25 transition-all hover:shadow-red-500/40 active:scale-[0.98]"
+        className="w-full rounded-xl bg-crimson px-6 py-3.5 text-sm font-bold text-ivory shadow-lg shadow-crimson/25 transition-all hover:bg-crimson-dark active:scale-[0.98]"
       >
-        Enviar solicitud
+        {t.submit}
       </button>
 
-      <p className="text-center text-xs text-slate-500">
-        Respuesta garantizada en menos de 24h hábiles.
-      </p>
+      <p className="text-center text-xs text-ivory/50">{t.footer}</p>
     </form>
   );
 }
@@ -138,12 +255,14 @@ export default function ContactForm() {
 /* ------------------------------------------------------------------ */
 
 function Input({
+  id,
   label,
   value,
   onChange,
   type = "text",
   required = false,
 }: {
+  id: string;
   label: string;
   value: string;
   onChange: (v: string) => void;
@@ -152,36 +271,40 @@ function Input({
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-slate-300">{label}</label>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ivory/85">{label}</label>
       <input
+        id={id}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
-        className="w-full rounded-xl border border-white/10 bg-slate-800/60 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-red-500 focus:ring-1 focus:ring-red-500"
+        className="w-full rounded-xl border border-white/10 bg-onyx px-4 py-3 text-sm text-ivory placeholder-ivory/40 outline-none transition focus:border-gold focus:ring-1 focus:ring-gold"
       />
     </div>
   );
 }
 
 function Select({
+  id,
   label,
   options,
   value,
   onChange,
 }: {
+  id: string;
   label: string;
-  options: { value: string; label: string }[];
+  options: readonly { value: string; label: string }[];
   value: string;
   onChange: (v: string) => void;
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-slate-300">{label}</label>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ivory/85">{label}</label>
       <select
+        id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-white/10 bg-slate-800/60 px-4 py-3 text-sm text-white outline-none transition focus:border-red-500 focus:ring-1 focus:ring-red-500"
+        className="w-full rounded-xl border border-white/10 bg-onyx px-4 py-3 text-sm text-ivory outline-none transition focus:border-gold focus:ring-1 focus:ring-gold"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

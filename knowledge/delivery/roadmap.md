@@ -24,4 +24,4 @@ updated_at: 2026-12-25
 
 ## Completed
 
-- **WI-001 (Done):** Rebranding modular de estudio Full Stack (`src/config/site.ts`), stack real con Next.js/Vercel, portafolio con proyectos reales de Vercel (**MarkEc**, **TranquiEnvíos**, **AOME Electric LLC**, **Radio Mushuk Kawsay**, **Fintech**) y Demo Lab con 4 islas React.
+- **WI-001 (Done):** Rebranding modular de estudio Full Stack (`src/config/site.ts`), stack real con Next.js/Vercel, portafolio con proyectos reales de Vercel (**MerkEc**, **TranquiEnvíos**, **AOME Electric LLC**, **Radio Mushuk Kawsay**, **Fintech**) y Demo Lab con 4 islas React.

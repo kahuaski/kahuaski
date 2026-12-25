@@ -1,1 +1,189 @@
 @import "tailwindcss";
+
+@theme {
+  /* Paleta oficial de marca: Rojo Escarlata · Negro Ónix · Oro Cálido · Blanco Marfil · Gris Carbón */
+  --color-crimson: #C82323;
+  --color-crimson-dark: #9E1B1B;
+  --color-crimson-light: #F26B6B;
+  --color-onyx: #121212;
+  --color-onyx-soft: #1C1C1C;
+  --color-gold: #D4AF37;
+  --color-gold-light: #E6C766;
+  --color-gold-dark: #785E12;
+  --color-ivory: #F7F5F0;
+  --color-charcoal: #333333;
+
+  /* Tipografía de marca */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html, body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
+  :is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ── Hero Animations (GPU-only: transform, opacity, background-position) ── */
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gold-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes beam-x {
+  0% {
+    transform: translateX(-25%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(125%);
+    opacity: 0;
+  }
+}
+
+@keyframes beam-y {
+  0% {
+    transform: translateY(-25%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(125%);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes telemetry-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.hero-reveal {
+  opacity: 0;
+  animation: hero-reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-delay-1 { animation-delay: 40ms; }
+.hero-delay-2 { animation-delay: 120ms; }
+.hero-delay-3 { animation-delay: 200ms; }
+.hero-delay-4 { animation-delay: 280ms; }
+.hero-delay-5 { animation-delay: 360ms; }
+.hero-delay-card { animation-delay: 220ms; }
+
+.hero-gold-shimmer {
+  background: linear-gradient(110deg, #D4AF37 0%, #FFF3C4 42%, #E6C766 60%, #D4AF37 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shimmer 6s ease-in-out infinite;
+}
+
+.hero-beam-x {
+  animation: beam-x 8s linear infinite;
+}
+
+.hero-beam-y {
+  animation: beam-y 9s linear infinite;
+}
+
+.hero-float {
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+.hero-cta-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 243, 196, 0.32), transparent);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-cta-sheen:hover::after {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+.telemetry-spotlight {
+  background: radial-gradient(
+    360px circle at var(--mx, 70%) var(--my, 25%),
+    rgba(212, 175, 55, 0.14),
+    rgba(200, 35, 35, 0.06) 45%,
+    transparent 75%
+  );
+}
+
+.telemetry-bar {
+  transform-origin: bottom;
+  animation: telemetry-bar 1.8s ease-in-out infinite;
+}

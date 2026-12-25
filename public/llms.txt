@@ -1,0 +1,30 @@
+# Ruray Kahuaski — Full-Stack Software Engineering Portfolio (ES / EN)
+
+> Portfolio and interactive Demo Lab of Ruray Kahuaski (Diego Kahuaski), Full-Stack Software Engineer based in Otavalo, Ecuador (UTC-5 / EST overlap), working remotely for clients in the United States and Latin America. Specialized in SaaS, E-commerce, Fintech, AWS, Terraform, CI/CD, Apache Kafka, AI Agent automation, k6 load testing, Unit Testing, Clean Code, Atomic Design, Hexagonal Architecture, Scrum, and Technical SEO.
+
+## Entity & URLs
+- **Name / Brand:** Ruray Kahuaski (Diego Kahuaski)
+- **Spanish Portfolio:** https://ruraykahuaski.com/
+- **English Portfolio (US Clients):** https://ruraykahuaski.com/en/
+- **Interactive Demo Lab:** https://ruraykahuaski.com/demos/ | https://ruraykahuaski.com/en/demos/
+- **Direct Contact:** contacto@ruraykahuaski.com | WhatsApp: +593 96 335 2763 (reply < 24 business hours)
+- **GitHub:** https://github.com/kahuaski
+- **LinkedIn:** https://www.linkedin.com/in/diegokahuaski/
+
+## Core Engineering Capabilities
+1. **Web Apps, SaaS & E-commerce:** Next.js, Astro, React, TypeScript, Tailwind CSS, Atomic Design, Java/Spring Boot, Node.js, Python, Hexagonal Architecture, Clean Code, Apache Kafka, Unit Testing, and k6 load testing.
+2. **Cloud, DevOps & AI Agents:** AWS, Google Cloud Run, Terraform (IaC), Docker, Continuous Deployment (CI/CD), and AI Agent workflow automation.
+3. **High-Speed Web, SEO & Agile Delivery:** Technical SEO & Search Indexing (JSON-LD, sitemaps, Core Web Vitals, GEO), Scrum sprint planning, and React Native / Flutter mobile apps.
+
+## Live Production Projects
+- **MerkEc (E-commerce & Multi-tenant SaaS):** 3-layer architecture (Next.js storefront, multi-tenant Bento Admin with Jetby logistics API, dedicated backend).
+  - Storefront: https://e-commerce-ciem.vercel.app
+  - Admin Panel: https://virtual-front.vercel.app
+- **TranquiEnvíos (Logistics & Electronic Invoicing):** Fast Astro commercial landing + Next.js invoicing & operations web app.
+  - Landing: https://tranquienvios.com
+  - Invoicing App: https://app.tranquienvios.com
+- **AOME Electric LLC (US Corporate Website):** Next.js corporate presence with local SEO for a US electrical services company.
+  - Live site: https://www.aomeelectricllc.com
+- **Radio Ministerial Mushuk Kawsay (Media & Streaming):** Ultra-fast (<1s) Astro static audio streaming portal.
+  - Live site: https://radio-ministerial-mushuk-kawsay.com
+- **Credit Scoring & Collections Platform (Enterprise Fintech):** Automated underwriting (48h → 3 min), +28% portfolio recovery, 100% automated JasperReports, Java/Spring, React, PostgreSQL, Oracle, Cloud Run.

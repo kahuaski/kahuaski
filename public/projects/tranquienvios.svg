@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#121212"/>
+      <stop offset="100%" stop-color="#1E1E1E"/>
+    </linearGradient>
+    <radialGradient id="goldGlow" cx="72%" cy="28%" r="45%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="redGlow" cx="18%" cy="78%" r="42%">
+      <stop offset="0%" stop-color="#C82323" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#C82323" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#goldGlow)"/>
+  <rect width="1280" height="720" fill="url(#redGlow)"/>
+
+  <!-- Route Map Backdrop Lines -->
+  <g stroke="#F7F5F0" stroke-opacity="0.06" stroke-width="1.5">
+    <path d="M-40 520 Q340 360 660 440 T1320 260"/>
+    <path d="M-40 300 Q380 180 740 300 T1320 140"/>
+  </g>
+
+  <!-- Left: Logistics & Route App -->
+  <g transform="translate(76, 84)">
+    <rect width="620" height="540" rx="22" fill="#181818" stroke="#333333" stroke-width="2"/>
+    <rect width="620" height="46" rx="22" fill="#202020"/>
+    <rect y="26" width="620" height="20" fill="#202020"/>
+    <circle cx="26" cy="23" r="5" fill="#C82323"/>
+    <circle cx="44" cy="23" r="5" fill="#D4AF37"/>
+    <circle cx="62" cy="23" r="5" fill="#444444"/>
+    <text x="94" y="27" fill="#F7F5F0" fill-opacity="0.7" font-family="ui-monospace, monospace" font-size="11">app.tranquienvios.com</text>
+
+    <!-- Route visual card -->
+    <g transform="translate(28, 72)">
+      <rect width="564" height="224" rx="16" fill="#121212" stroke="#333333"/>
+      <text x="22" y="32" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SEGUIMIENTO EN TIEMPO REAL</text>
+      <rect x="444" y="14" width="98" height="24" rx="12" fill="#C82323"/>
+      <text x="466" y="30" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="11" font-weight="700">EN RUTA</text>
+
+      <!-- Route path -->
+      <path d="M56 126 C180 62, 340 188, 506 102" stroke="#D4AF37" stroke-width="4" stroke-dasharray="8 6" fill="none"/>
+      <path d="M56 126 C150 78, 250 132, 314 134" stroke="#C82323" stroke-width="4.5" fill="none"/>
+
+      <!-- Origin pin -->
+      <circle cx="56" cy="126" r="12" fill="#C82323"/>
+      <circle cx="56" cy="126" r="5" fill="#F7F5F0"/>
+      <text x="34" y="162" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Otavalo</text>
+      <text x="34" y="178" fill="#F7F5F0" fill-opacity="0.55" font-family="ui-monospace, monospace" font-size="10">08:15 AM</text>
+
+      <!-- Mid pin -->
+      <circle cx="314" cy="134" r="14" fill="#D4AF37"/>
+      <circle cx="314" cy="134" r="6" fill="#121212"/>
+      <text x="282" y="172" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Quito Hub</text>
+      <text x="282" y="188" fill="#F7F5F0" fill-opacity="0.55" font-family="ui-monospace, monospace" font-size="10">En tránsito</text>
+
+      <!-- Dest pin -->
+      <circle cx="506" cy="102" r="11" fill="#1C1C1C" stroke="#D4AF37" stroke-width="3"/>
+      <text x="476" y="138" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Cuenca</text>
+      <text x="470" y="154" fill="#F7F5F0" fill-opacity="0.55" font-family="ui-monospace, monospace" font-size="10">ETA 16:40</text>
+    </g>
+
+    <!-- Quick actions -->
+    <g transform="translate(28, 318)">
+      <rect width="176" height="86" rx="14" fill="#1F1F1F" stroke="#333333"/>
+      <text x="16" y="30" fill="#F7F5F0" fill-opacity="0.6" font-family="system-ui, sans-serif" font-size="11">GUÍAS HOY</text>
+      <text x="16" y="64" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="26" font-weight="800">184</text>
+
+      <rect x="194" width="176" height="86" rx="14" fill="#1F1F1F" stroke="#333333"/>
+      <text x="210" y="30" fill="#F7F5F0" fill-opacity="0.6" font-family="system-ui, sans-serif" font-size="11">FACTURADAS</text>
+      <text x="210" y="64" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="26" font-weight="800">100%</text>
+
+      <rect x="388" width="176" height="86" rx="14" fill="#1F1F1F" stroke="#C82323" stroke-opacity="0.5"/>
+      <text x="404" y="30" fill="#F7F5F0" fill-opacity="0.6" font-family="system-ui, sans-serif" font-size="11">TIEMPO PROM.</text>
+      <text x="404" y="64" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="26" font-weight="800">18s</text>
+    </g>
+
+    <!-- Shipment list -->
+    <g transform="translate(28, 422)">
+      <rect width="564" height="90" rx="14" fill="#1F1F1F" stroke="#333333"/>
+      <text x="20" y="32" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="12" font-weight="700">TRQ-9042</text>
+      <text x="112" y="32" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Paquetería Corporativa Express</text>
+      <text x="478" y="32" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="12">$46.80</text>
+      <line x1="20" y1="48" x2="544" y2="48" stroke="#333333"/>
+      <text x="20" y="74" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="12" font-weight="700">TRQ-9043</text>
+      <text x="112" y="74" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Envío Asegurado · 4.2 kg</text>
+      <text x="478" y="74" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="12">$78.20</text>
+    </g>
+  </g>
+
+  <!-- Right: Electronic Invoice Card -->
+  <g transform="translate(744, 118)">
+    <rect width="460" height="510" rx="24" fill="#F7F5F0" stroke="#D4AF37" stroke-width="2.5"/>
+    <rect x="28" y="28" width="170" height="26" rx="13" fill="#121212"/>
+    <text x="46" y="45" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="11" font-weight="700">FACTURA ELECTRÓNICA</text>
+    <rect x="332" y="28" width="100" height="26" rx="13" fill="#C82323"/>
+    <text x="348" y="45" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="11" font-weight="700">AUTORIZADA</text>
+
+    <text x="28" y="96" fill="#121212" font-family="system-ui, sans-serif" font-size="22" font-weight="800">TranquiEnvíos</text>
+    <text x="28" y="120" fill="#333333" font-family="ui-monospace, monospace" font-size="12">N° 001-002-000048291 · Dec 25, 2026</text>
+
+    <line x1="28" y1="142" x2="432" y2="142" stroke="#DCD6CC" stroke-width="1.5"/>
+
+    <!-- Line items -->
+    <g font-family="system-ui, sans-serif" font-size="13" fill="#121212">
+      <text x="28" y="178" font-weight="700">Servicio de Envío Express</text>
+      <text x="28" y="198" fill="#555555" font-size="11">Otavalo → Quito · Guía #TRQ-9042</text>
+      <text x="364" y="186" font-family="ui-monospace, monospace" font-weight="700">$40.70</text>
+
+      <text x="28" y="242" font-weight="700">Seguro de Carga Prioritaria</text>
+      <text x="28" y="262" fill="#555555" font-size="11">Cobertura total puerta a puerta</text>
+      <text x="372" y="250" font-family="ui-monospace, monospace" font-weight="700">$6.10</text>
+    </g>
+
+    <rect x="28" y="294" width="404" height="114" rx="16" fill="#121212"/>
+    <text x="48" y="328" fill="#F7F5F0" fill-opacity="0.7" font-family="system-ui, sans-serif" font-size="12">Subtotal</text>
+    <text x="348" y="328" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="13">$46.80</text>
+    <text x="48" y="354" fill="#F7F5F0" fill-opacity="0.7" font-family="system-ui, sans-serif" font-size="12">IVA (15%)</text>
+    <text x="356" y="354" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="13">$7.02</text>
+    <line x1="48" y1="368" x2="412" y2="368" stroke="#333333"/>
+    <text x="48" y="394" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="15" font-weight="800">TOTAL A PAGAR</text>
+    <text x="336" y="394" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="18" font-weight="800">$53.82</text>
+
+    <rect x="28" y="432" width="194" height="46" rx="12" fill="#C82323"/>
+    <text x="72" y="460" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Descargar PDF</text>
+    <rect x="238" y="432" width="194" height="46" rx="12" fill="#FFFFFF" stroke="#333333"/>
+    <text x="278" y="460" fill="#121212" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Enviar por Email</text>
+  </g>
+</svg>

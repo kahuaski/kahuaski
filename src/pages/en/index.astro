@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HeroSection from '../../components/sections/HeroSection.astro';
+import Portfolio from '../../components/sections/Portfolio.astro';
+import DemoLab from '../../components/sections/DemoLab.astro';
+import ServiceCards from '../../components/sections/ServiceCards.astro';
+import Technologies from '../../components/sections/Technologies.astro';
+import FaqSection from '../../components/sections/FaqSection.astro';
+import ContactSection from '../../components/sections/ContactSection.astro';
+---
+
+<Layout lang="en" includeFaqSchema={true}>
+	<HeroSection lang="en" />
+	<Portfolio lang="en" />
+	<DemoLab lang="en" />
+	<ServiceCards lang="en" />
+	<Technologies lang="en" />
+	<FaqSection lang="en" />
+	<ContactSection lang="en" />
+</Layout>

@@ -1,0 +1,31 @@
+# Robots.txt — Ruray Kahuaski (https://ruraykahuaski.com)
+# Acceso habilitado para buscadores tradicionales y motores de búsqueda IA (GEO)
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://ruraykahuaski.com/sitemap-index.xml

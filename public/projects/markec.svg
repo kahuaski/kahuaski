@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#121212"/>
+      <stop offset="100%" stop-color="#1C1C1C"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="25%" cy="20%" r="45%">
+      <stop offset="0%" stop-color="#C82323" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C82323" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="85%" cy="80%" r="40%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C82323" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#C82323" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glow1)"/>
+  <rect width="1280" height="720" fill="url(#glow2)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#F7F5F0" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 120 H1280 M0 240 H1280 M0 360 H1280 M0 480 H1280 M0 600 H1280"/>
+    <path d="M160 0 V720 M320 0 V720 M480 0 V720 M640 0 V720 M800 0 V720 M960 0 V720 M1120 0 V720"/>
+  </g>
+
+  <!-- Main Admin Multi-tenant Window -->
+  <g transform="translate(80, 74)">
+    <rect width="840" height="530" rx="20" fill="#181818" stroke="#333333" stroke-width="2"/>
+    <!-- Window bar -->
+    <rect width="840" height="44" rx="20" fill="#1F1F1F"/>
+    <rect y="24" width="840" height="20" fill="#1F1F1F"/>
+    <circle cx="24" cy="22" r="5" fill="#C82323"/>
+    <circle cx="42" cy="22" r="5" fill="#D4AF37"/>
+    <circle cx="60" cy="22" r="5" fill="#444444"/>
+    <rect x="92" y="13" width="210" height="18" rx="9" fill="#121212" stroke="#333333"/>
+    <text x="108" y="26" fill="#F7F5F0" fill-opacity="0.7" font-family="system-ui, sans-serif" font-size="10" font-weight="600">admin.merkec.ec / multi-tenant</text>
+
+    <!-- Sidebar -->
+    <rect x="0" y="44" width="168" height="486" fill="#141414"/>
+    <line x1="168" y1="44" x2="168" y2="530" stroke="#2B2B2B"/>
+    <rect x="18" y="68" width="132" height="32" rx="8" fill="#C82323"/>
+    <text x="34" y="88" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Dashboard Bento</text>
+    <rect x="18" y="112" width="132" height="28" rx="6" fill="#1E1E1E"/>
+    <text x="34" y="130" fill="#F7F5F0" fill-opacity="0.65" font-family="system-ui, sans-serif" font-size="11">Órdenes &amp; Pagos</text>
+    <rect x="18" y="148" width="132" height="28" rx="6" fill="#1E1E1E"/>
+    <text x="34" y="166" fill="#F7F5F0" fill-opacity="0.65" font-family="system-ui, sans-serif" font-size="11">Inventario</text>
+    <rect x="18" y="184" width="132" height="28" rx="6" fill="#1E1E1E"/>
+    <text x="34" y="202" fill="#F7F5F0" fill-opacity="0.65" font-family="system-ui, sans-serif" font-size="11">Logística Jetby</text>
+    <rect x="18" y="220" width="132" height="28" rx="6" fill="#1E1E1E"/>
+    <text x="34" y="238" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Tenants (12)</text>
+
+    <!-- KPI Row -->
+    <g transform="translate(192, 68)">
+      <rect width="196" height="86" rx="12" fill="#1F1F1F" stroke="#333333"/>
+      <text x="16" y="28" fill="#F7F5F0" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="11">VENTAS DEL MES</text>
+      <text x="16" y="58" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="24" font-weight="700">$48,920</text>
+      <text x="140" y="58" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="12" font-weight="700">+24%</text>
+
+      <rect x="212" width="196" height="86" rx="12" fill="#1F1F1F" stroke="#333333"/>
+      <text x="228" y="28" fill="#F7F5F0" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="11">ÓRDENES ACTIVAS</text>
+      <text x="228" y="58" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="24" font-weight="700">1,284</text>
+      <rect x="330" y="42" width="62" height="20" rx="10" fill="#C82323" fill-opacity="0.22"/>
+      <text x="342" y="56" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Live</text>
+
+      <rect x="424" width="196" height="86" rx="12" fill="#1F1F1F" stroke="#D4AF37" stroke-opacity="0.45"/>
+      <text x="440" y="28" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="11" font-weight="600">API JETBY</text>
+      <text x="440" y="58" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="24" font-weight="700">99.4%</text>
+      <text x="530" y="58" fill="#F7F5F0" fill-opacity="0.6" font-family="system-ui, sans-serif" font-size="11">Entregado</text>
+    </g>
+
+    <!-- Revenue Chart -->
+    <g transform="translate(192, 174)">
+      <rect width="408" height="210" rx="14" fill="#1F1F1F" stroke="#333333"/>
+      <text x="20" y="30" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Ingresos Multi-tenant</text>
+      <text x="315" y="30" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="11">Q4 2026</text>
+      <path d="M24 166 L76 142 L128 150 L180 110 L232 122 L284 82 L336 92 L384 56 L384 184 L24 184 Z" fill="url(#chartArea)"/>
+      <path d="M24 166 L76 142 L128 150 L180 110 L232 122 L284 82 L336 92 L384 56" stroke="#C82323" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 176 L76 164 L128 158 L180 144 L232 138 L284 126 L336 118 L384 102" stroke="#D4AF37" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle cx="384" cy="56" r="5" fill="#F7F5F0" stroke="#C82323" stroke-width="3"/>
+    </g>
+
+    <!-- Heatmap Panel -->
+    <g transform="translate(616, 174)">
+      <rect width="196" height="210" rx="14" fill="#1F1F1F" stroke="#333333"/>
+      <text x="18" y="30" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Heatmap Ventas</text>
+      <g transform="translate(18, 48)">
+        <rect x="0" y="0" width="32" height="28" rx="6" fill="#C82323" fill-opacity="0.25"/>
+        <rect x="40" y="0" width="32" height="28" rx="6" fill="#C82323" fill-opacity="0.55"/>
+        <rect x="80" y="0" width="32" height="28" rx="6" fill="#D4AF37" fill-opacity="0.7"/>
+        <rect x="120" y="0" width="32" height="28" rx="6" fill="#C82323" fill-opacity="0.85"/>
+
+        <rect x="0" y="38" width="32" height="28" rx="6" fill="#C82323" fill-opacity="0.45"/>
+        <rect x="40" y="38" width="32" height="28" rx="6" fill="#D4AF37" fill-opacity="0.9"/>
+        <rect x="80" y="38" width="32" height="28" rx="6" fill="#C82323"/>
+        <rect x="120" y="38" width="32" height="28" rx="6" fill="#C82323" fill-opacity="0.6"/>
+
+        <rect x="0" y="76" width="32" height="28" rx="6" fill="#333333"/>
+        <rect x="40" y="76" width="32" height="28" rx="6" fill="#C82323" fill-opacity="0.65"/>
+        <rect x="80" y="76" width="32" height="28" rx="6" fill="#D4AF37" fill-opacity="0.45"/>
+        <rect x="120" y="76" width="32" height="28" rx="6" fill="#C82323" fill-opacity="0.9"/>
+
+        <rect x="0" y="114" width="32" height="28" rx="6" fill="#C82323" fill-opacity="0.35"/>
+        <rect x="40" y="114" width="32" height="28" rx="6" fill="#C82323" fill-opacity="0.8"/>
+        <rect x="80" y="114" width="32" height="28" rx="6" fill="#D4AF37"/>
+        <rect x="120" y="114" width="32" height="28" rx="6" fill="#C82323" fill-opacity="0.5"/>
+      </g>
+    </g>
+
+    <!-- Bottom table strip -->
+    <g transform="translate(192, 404)">
+      <rect width="620" height="104" rx="14" fill="#1F1F1F" stroke="#333333"/>
+      <text x="20" y="30" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Últimas Órdenes &amp; Notas de Venta</text>
+      <line x1="20" y1="44" x2="600" y2="44" stroke="#333333"/>
+      <text x="20" y="68" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="12">#MK-8421</text>
+      <text x="115" y="68" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="12">Comercial Andina · Quito</text>
+      <text x="360" y="68" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="12">$245.00</text>
+      <rect x="490" y="54" width="96" height="22" rx="11" fill="#D4AF37" fill-opacity="0.18"/>
+      <text x="506" y="69" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Despachado</text>
+
+      <text x="20" y="94" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="12">#MK-8422</text>
+      <text x="115" y="94" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="12">Tienda Pacífico · Guayaquil</text>
+      <text x="360" y="94" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="12">$189.50</text>
+      <rect x="490" y="80" width="96" height="22" rx="11" fill="#C82323" fill-opacity="0.22"/>
+      <text x="514" y="95" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="11" font-weight="700">En ruta</text>
+    </g>
+  </g>
+
+  <!-- Floating Storefront Card (Right) -->
+  <g transform="translate(868, 168)">
+    <rect width="340" height="476" rx="24" fill="#F7F5F0" stroke="#D4AF37" stroke-width="2.5"/>
+    <rect x="20" y="22" width="110" height="22" rx="11" fill="#121212"/>
+    <text x="34" y="37" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="10" font-weight="700">MERKEC STORE</text>
+    <circle cx="304" cy="33" r="14" fill="#C82323"/>
+    <text x="300" y="37" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">3</text>
+
+    <!-- Product Grid -->
+    <rect x="20" y="64" width="142" height="148" rx="14" fill="#FFFFFF" stroke="#E5E0D8"/>
+    <rect x="32" y="76" width="118" height="72" rx="10" fill="#181818"/>
+    <rect x="54" y="96" width="74" height="32" rx="6" fill="#C82323" fill-opacity="0.85"/>
+    <text x="32" y="168" fill="#121212" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Teclado 75% Pro</text>
+    <text x="32" y="192" fill="#C82323" font-family="ui-monospace, monospace" font-size="13" font-weight="800">$68.00</text>
+
+    <rect x="178" y="64" width="142" height="148" rx="14" fill="#FFFFFF" stroke="#E5E0D8"/>
+    <rect x="190" y="76" width="118" height="72" rx="10" fill="#181818"/>
+    <circle cx="249" cy="112" r="22" fill="#D4AF37" fill-opacity="0.85"/>
+    <text x="190" y="168" fill="#121212" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Hub USB-C 8-in-1</text>
+    <text x="190" y="192" fill="#C82323" font-family="ui-monospace, monospace" font-size="13" font-weight="800">$34.00</text>
+
+    <!-- Checkout summary -->
+    <rect x="20" y="232" width="300" height="218" rx="16" fill="#121212"/>
+    <text x="38" y="262" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CHECKOUT RÁPIDO</text>
+    <text x="38" y="294" fill="#F7F5F0" fill-opacity="0.7" font-family="system-ui, sans-serif" font-size="12">Subtotal (3 artículos)</text>
+    <text x="242" y="294" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="12">$144.00</text>
+    <text x="38" y="320" fill="#F7F5F0" fill-opacity="0.7" font-family="system-ui, sans-serif" font-size="12">Envío Jetby Express</text>
+    <text x="248" y="320" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="12">Gratis</text>
+    <line x1="38" y1="338" x2="302" y2="338" stroke="#333333"/>
+    <text x="38" y="366" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Total</text>
+    <text x="228" y="366" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="16" font-weight="800">$165.60</text>
+    <rect x="38" y="390" width="264" height="40" rx="12" fill="#C82323"/>
+    <text x="108" y="415" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Confirmar Pedido →</text>
+  </g>
+</svg>

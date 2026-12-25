@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generatedAt": "2026-12-25T21:07:10.903Z",
+  "generatedAt": "2026-12-25T22:39:26.758Z",
   "project": {
     "name": "webkahuaski",
     "state": "pre-ai",
@@ -36,7 +36,58 @@
         "id": "WI-001",
         "type": "feature",
         "title": "Rebranding modular de estudio Full Stack, stack real, portafolio Vercel y Demo Lab ampliado",
-        "status": "done",
+        "status": "completed",
+        "lifecycle": "completed",
+        "knowledgeLevel": "",
+        "domains": [],
+        "source": {
+          "type": "unknown",
+          "inferred": true,
+          "reason": "No source metadata found."
+        },
+        "implementationStatus": "not-assessed",
+        "validationStatus": "not-assessed",
+        "releaseStatus": "not-assessed"
+      },
+      {
+        "id": "WI-002",
+        "type": "feature",
+        "title": "Sistema de diseño UX/UI con paleta oficial Rojo Escarlata, Negro Ónix, Oro Cálido, Blanco Marfil y Gris Carbón",
+        "status": "completed",
+        "lifecycle": "completed",
+        "knowledgeLevel": "",
+        "domains": [],
+        "source": {
+          "type": "unknown",
+          "inferred": true,
+          "reason": "No source metadata found."
+        },
+        "implementationStatus": "not-assessed",
+        "validationStatus": "not-assessed",
+        "releaseStatus": "not-assessed"
+      },
+      {
+        "id": "WI-003",
+        "type": "feature",
+        "title": "SEO Técnico, GEO (llms.txt + JSON-LD + FAQ) y Favicon SVG de alta legibilidad",
+        "status": "completed",
+        "lifecycle": "completed",
+        "knowledgeLevel": "",
+        "domains": [],
+        "source": {
+          "type": "unknown",
+          "inferred": true,
+          "reason": "No source metadata found."
+        },
+        "implementationStatus": "not-assessed",
+        "validationStatus": "not-assessed",
+        "releaseStatus": "not-assessed"
+      },
+      {
+        "id": "WI-004",
+        "type": "feature",
+        "title": "Versión completa en Inglés (/en/) para clientes EE.UU., WhatsApp flotante, LinkedIn real y stack Cloud/AI/QA/Scrum",
+        "status": "completed",
         "lifecycle": "completed",
         "knowledgeLevel": "",
         "domains": [],
@@ -56,7 +107,58 @@
         "id": "WI-001",
         "type": "feature",
         "title": "Rebranding modular de estudio Full Stack, stack real, portafolio Vercel y Demo Lab ampliado",
-        "status": "done",
+        "status": "completed",
+        "lifecycle": "completed",
+        "knowledgeLevel": "",
+        "domains": [],
+        "source": {
+          "type": "unknown",
+          "inferred": true,
+          "reason": "No source metadata found."
+        },
+        "implementationStatus": "not-assessed",
+        "validationStatus": "not-assessed",
+        "releaseStatus": "not-assessed"
+      },
+      {
+        "id": "WI-002",
+        "type": "feature",
+        "title": "Sistema de diseño UX/UI con paleta oficial Rojo Escarlata, Negro Ónix, Oro Cálido, Blanco Marfil y Gris Carbón",
+        "status": "completed",
+        "lifecycle": "completed",
+        "knowledgeLevel": "",
+        "domains": [],
+        "source": {
+          "type": "unknown",
+          "inferred": true,
+          "reason": "No source metadata found."
+        },
+        "implementationStatus": "not-assessed",
+        "validationStatus": "not-assessed",
+        "releaseStatus": "not-assessed"
+      },
+      {
+        "id": "WI-003",
+        "type": "feature",
+        "title": "SEO Técnico, GEO (llms.txt + JSON-LD + FAQ) y Favicon SVG de alta legibilidad",
+        "status": "completed",
+        "lifecycle": "completed",
+        "knowledgeLevel": "",
+        "domains": [],
+        "source": {
+          "type": "unknown",
+          "inferred": true,
+          "reason": "No source metadata found."
+        },
+        "implementationStatus": "not-assessed",
+        "validationStatus": "not-assessed",
+        "releaseStatus": "not-assessed"
+      },
+      {
+        "id": "WI-004",
+        "type": "feature",
+        "title": "Versión completa en Inglés (/en/) para clientes EE.UU., WhatsApp flotante, LinkedIn real y stack Cloud/AI/QA/Scrum",
+        "status": "completed",
         "lifecycle": "completed",
         "knowledgeLevel": "",
         "domains": [],
@@ -90,6 +192,80 @@
           "src/components/react/*.tsx",
           "src/pages/demos/index.astro"
         ]
+      },
+      {
+        "id": "WI-002",
+        "type": "feature",
+        "title": "Sistema de diseño UX/UI con paleta oficial Rojo Escarlata, Negro Ónix, Oro Cálido, Blanco Marfil y Gris Carbón",
+        "summary": "",
+        "codeGlobs": [
+          "src/styles/tailwind.css",
+          "src/config/site.ts",
+          "src/data/projects.ts",
+          "src/layouts/Layout.astro",
+          "src/shared/NavBar.astro",
+          "src/components/sections/HeroSection.astro",
+          "src/components/sections/ServiceCards.astro",
+          "src/components/sections/DemoLab.astro",
+          "src/components/sections/Portfolio.astro",
+          "src/components/sections/Technologies.astro",
+          "src/components/sections/ContactSection.astro",
+          "src/components/sections/Footer.astro",
+          "src/components/react/*.tsx",
+          "src/pages/index.astro",
+          "src/pages/demos/index.astro",
+          "public/projects/*.svg"
+        ]
+      },
+      {
+        "id": "WI-003",
+        "type": "feature",
+        "title": "SEO Técnico, GEO (llms.txt + JSON-LD + FAQ) y Favicon SVG de alta legibilidad",
+        "summary": "",
+        "codeGlobs": [
+          "public/favicon.svg",
+          "public/robots.txt",
+          "public/llms.txt",
+          "public/og-image.png",
+          "public/og-image.svg",
+          "public/site.webmanifest",
+          "vercel.json",
+          "astro.config.mjs",
+          "src/config/site.ts",
+          "src/data/faq.ts",
+          "src/layouts/Layout.astro",
+          "src/shared/NavBar.astro",
+          "src/components/sections/FaqSection.astro",
+          "src/components/sections/HeroSection.astro",
+          "src/components/sections/Portfolio.astro",
+          "src/components/sections/ContactSection.astro",
+          "src/components/sections/Footer.astro",
+          "src/components/react/ContactForm.tsx",
+          "src/components/react/CreditScoreDemo.tsx",
+          "src/components/react/MiniDashboard.tsx",
+          "src/pages/index.astro",
+          "src/pages/demos/index.astro"
+        ]
+      },
+      {
+        "id": "WI-004",
+        "type": "feature",
+        "title": "Versión completa en Inglés (/en/) para clientes EE.UU., WhatsApp flotante, LinkedIn real y stack Cloud/AI/QA/Scrum",
+        "summary": "",
+        "codeGlobs": [
+          "src/i18n/translations.ts",
+          "src/pages/en/index.astro",
+          "src/pages/en/demos/index.astro",
+          "src/shared/WhatsAppFloat.astro",
+          "src/shared/NavBar.astro",
+          "src/layouts/Layout.astro",
+          "src/config/site.ts",
+          "src/data/projects.ts",
+          "src/data/faq.ts",
+          "src/components/sections/*.astro",
+          "src/components/react/*.tsx",
+          "public/llms.txt"
+        ]
       }
     ]
   },
@@ -116,6 +292,9 @@
       "status": "Traceable",
       "detected": [
         "WI-001.md",
+        "WI-002.md",
+        "WI-003.md",
+        "WI-004.md",
         "roadmap.md",
         "spec-kit-workflow.md"
       ]
@@ -153,10 +332,10 @@
     "present": true,
     "initiatives": 0,
     "work_item_candidates": 0,
-    "materialized_work_items": 1,
+    "materialized_work_items": 4,
     "remaining_work_item_candidates": 0,
     "candidates": 0,
-    "materialized": 1,
+    "materialized": 4,
     "remaining": 0
   },
   "phase": {
@@ -188,8 +367,8 @@
     "ready_multirepo_wi_ids": [],
     "in_progress_work_items": 0,
     "blocked_work_items": 0,
-    "total_work_items": 1,
-    "ownership_coverage": "1/1",
+    "total_work_items": 4,
+    "ownership_coverage": "4/4",
     "remaining_work_item_candidates": 0,
     "decision_candidates": 0,
     "accepted_adrs": 0,
@@ -256,13 +435,13 @@
     }
   },
   "workItemSummary": {
-    "total": 1,
+    "total": 4,
     "active": 0,
     "draft": 0,
     "ready": 0,
     "in_progress": 0,
     "blocked": 0,
-    "completed": 1,
+    "completed": 4,
     "archived": 0,
     "summary": "completed-only"
   },
@@ -419,14 +598,7 @@
     ]
   },
   "metadataHealth": {
-    "findings": [
-      {
-        "file": "knowledge/delivery/work-items/WI-001.md",
-        "field": "status",
-        "issue": "inconsistent",
-        "detail": "Legacy status `done` detected. Canonical status is `completed`."
-      }
-    ],
+    "findings": [],
     "healthy": 1,
     "drifted": 0
   },

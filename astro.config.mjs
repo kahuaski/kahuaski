@@ -11,5 +11,18 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
   site: siteConfig.url,
-  integrations: [sitemap(), react()],
+  integrations: [
+    sitemap({
+      serialize(item) {
+        const isHome = item.url === `${siteConfig.url}/` || item.url === siteConfig.url;
+        return {
+          ...item,
+          lastmod: new Date().toISOString(),
+          changefreq: isHome ? 'weekly' : 'monthly',
+          priority: isHome ? 1.0 : 0.8,
+        };
+      },
+    }),
+    react(),
+  ],
 });

@@ -2,28 +2,72 @@ import { useMemo, useState } from "react";
 
 interface Product {
   id: string;
-  name: string;
-  category: "Tech" | "Oficina";
+  nameEs: string;
+  nameEn: string;
+  category: "Tech" | "Office";
   price: number;
   stock: number;
 }
 
 const CATALOG: Product[] = [
-  { id: "p1", name: "Teclado Mecánico 75%", category: "Tech", price: 68, stock: 12 },
-  { id: "p2", name: "Hub USB-C 8 en 1", category: "Tech", price: 34, stock: 18 },
-  { id: "p3", name: "Soporte Ergonómico Laptop", category: "Oficina", price: 29, stock: 9 },
-  { id: "p4", name: "Lámpara LED de Monitor", category: "Oficina", price: 42, stock: 7 },
+  { id: "p1", nameEs: "Teclado Mecánico 75%", nameEn: "75% Mechanical Keyboard", category: "Tech", price: 68, stock: 12 },
+  { id: "p2", nameEs: "Hub USB-C 8 en 1", nameEn: "8-in-1 USB-C Hub", category: "Tech", price: 34, stock: 18 },
+  { id: "p3", nameEs: "Soporte Ergonómico Laptop", nameEn: "Ergonomic Laptop Stand", category: "Office", price: 29, stock: 9 },
+  { id: "p4", nameEs: "Lámpara LED de Monitor", nameEn: "LED Monitor Light Bar", category: "Office", price: 42, stock: 7 },
 ];
 
-/** Mini E-commerce Storefront & Checkout demo inspired by MarkEc Client. */
-export default function EcommerceCheckoutDemo() {
-  const [filter, setFilter] = useState<"Todos" | "Tech" | "Oficina">("Todos");
+const copy = {
+  es: {
+    eyebrow: "Inspirado en MerkEc Cliente",
+    title: "Mini E-commerce & Checkout",
+    all: "Todos",
+    office: "Oficina",
+    add: "+ Agregar",
+    cartItems: "Artículos en carrito",
+    couponOn: "✓ Cupón MERKEC10 (-10%)",
+    couponOff: "Aplicar cupón MERKEC10",
+    subtotal: "Subtotal",
+    discount: "Descuento (10%)",
+    shipping: "Envío",
+    freeOver: "(Gratis > $90)",
+    tax: "IVA (15%)",
+    total: "Total",
+    checkout: "Simular confirmación de pedido",
+    orderPrefix: "Pedido",
+    orderSuffix: "creado y listo para despacho en el Panel Admin.",
+    footnote: "Demo interactivo — catálogo y checkout simulados en tiempo real.",
+  },
+  en: {
+    eyebrow: "Inspired by MerkEc Storefront",
+    title: "Mini E-commerce & Checkout",
+    all: "All",
+    office: "Office",
+    add: "+ Add",
+    cartItems: "Items in cart",
+    couponOn: "✓ Coupon MERKEC10 (-10%)",
+    couponOff: "Apply coupon MERKEC10",
+    subtotal: "Subtotal",
+    discount: "Discount (10%)",
+    shipping: "Shipping",
+    freeOver: "(Free > $90)",
+    tax: "Tax (15%)",
+    total: "Total",
+    checkout: "Simulate order confirmation",
+    orderPrefix: "Order",
+    orderSuffix: "created and queued for dispatch in the Admin Panel.",
+    footnote: "Interactive demo — live simulated catalog and checkout.",
+  },
+} as const;
+
+export default function EcommerceCheckoutDemo({ lang = "es" }: { lang?: "es" | "en" }) {
+  const t = copy[lang];
+  const [filter, setFilter] = useState<"All" | "Tech" | "Office">("All");
   const [cart, setCart] = useState<Record<string, number>>({ p1: 1, p3: 1 });
   const [couponApplied, setCouponApplied] = useState(false);
   const [orderCode, setOrderCode] = useState<string | null>(null);
 
   const visibleProducts = useMemo(
-    () => (filter === "Todos" ? CATALOG : CATALOG.filter((p) => p.category === filter)),
+    () => (filter === "All" ? CATALOG : CATALOG.filter((p) => p.category === filter)),
     [filter]
   );
 
@@ -55,26 +99,32 @@ export default function EcommerceCheckoutDemo() {
     setOrderCode(code);
   };
 
+  const catLabels: Record<"All" | "Tech" | "Office", string> = {
+    All: t.all,
+    Tech: "Tech",
+    Office: t.office,
+  };
+
   return (
-    <div className="mx-auto flex h-full w-full max-w-2xl flex-col rounded-2xl border border-white/10 bg-slate-900/80 p-6 shadow-2xl backdrop-blur sm:p-8">
+    <div className="mx-auto flex h-full w-full max-w-2xl flex-col rounded-2xl border border-white/10 bg-onyx p-4 shadow-2xl sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-orange-400">
-            Inspirado en MarkEc Cliente
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-gold">
+            {t.eyebrow}
           </span>
-          <h3 className="text-lg font-bold text-white">Mini E-commerce & Checkout</h3>
+          <h3 className="text-lg font-bold text-ivory">{t.title}</h3>
         </div>
-        <div className="flex gap-1 rounded-lg bg-slate-800 p-1">
-          {(["Todos", "Tech", "Oficina"] as const).map((cat) => (
+        <div className="flex gap-1 rounded-lg border border-charcoal bg-onyx-soft p-1">
+          {(["All", "Tech", "Office"] as const).map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setFilter(cat)}
               className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
-                filter === cat ? "bg-red-500 text-white" : "text-slate-400 hover:text-white"
+                filter === cat ? "bg-crimson text-ivory" : "text-ivory/65 hover:text-ivory"
               }`}
             >
-              {cat}
+              {catLabels[cat]}
             </button>
           ))}
         </div>
@@ -84,50 +134,51 @@ export default function EcommerceCheckoutDemo() {
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {visibleProducts.map((p) => {
           const qty = cart[p.id] ?? 0;
+          const name = lang === "en" ? p.nameEn : p.nameEs;
           return (
             <div
               key={p.id}
-              className="flex flex-col justify-between rounded-xl border border-white/5 bg-slate-800/60 p-3.5"
+              className="flex flex-col justify-between rounded-xl border border-charcoal bg-onyx-soft p-3.5"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded bg-slate-700/80 px-2 py-0.5 text-[10px] font-semibold text-slate-300">
-                    {p.category}
+                  <span className="rounded border border-gold/25 bg-gold/10 px-2 py-0.5 text-[10px] font-semibold text-gold">
+                    {p.category === "Office" ? t.office : "Tech"}
                   </span>
-                  <span className="text-xs text-slate-400">Stock: {p.stock}</span>
+                  <span className="text-xs text-ivory/55">Stock: {p.stock}</span>
                 </div>
-                <p className="mt-2 text-sm font-semibold text-white">{p.name}</p>
+                <p className="mt-2 text-sm font-semibold text-ivory">{name}</p>
               </div>
               <div className="mt-3 flex items-center justify-between">
-                <span className="font-mono text-sm font-bold text-emerald-400">
+                <span className="font-mono text-sm font-bold text-gold">
                   ${p.price.toFixed(2)}
                 </span>
                 {qty === 0 ? (
                   <button
                     type="button"
                     onClick={() => updateQty(p.id, 1)}
-                    className="rounded-lg bg-white/10 px-3 py-1 text-xs font-semibold text-white transition hover:bg-red-500"
+                    className="rounded-lg border border-charcoal bg-onyx px-3 py-1 text-xs font-semibold text-ivory transition hover:border-crimson hover:bg-crimson"
                   >
-                    + Agregar
+                    {t.add}
                   </button>
                 ) : (
-                  <div className="flex items-center gap-2 rounded-lg bg-slate-900 px-2 py-1">
+                  <div className="flex items-center gap-1.5 rounded-lg border border-charcoal bg-onyx px-1.5 py-0.5">
                     <button
                       type="button"
                       onClick={() => updateQty(p.id, -1)}
-                      className="text-xs font-bold text-slate-300 hover:text-white"
-                      aria-label={`Quitar ${p.name}`}
+                      className="flex min-h-7 min-w-7 items-center justify-center text-xs font-bold text-ivory/75 hover:text-ivory"
+                      aria-label={`- ${name}`}
                     >
                       −
                     </button>
-                    <span className="min-w-4 text-center font-mono text-xs font-bold text-white">
+                    <span className="min-w-4 text-center font-mono text-xs font-bold text-ivory">
                       {qty}
                     </span>
                     <button
                       type="button"
                       onClick={() => updateQty(p.id, 1)}
-                      className="text-xs font-bold text-slate-300 hover:text-white"
-                      aria-label={`Agregar ${p.name}`}
+                      className="flex min-h-7 min-w-7 items-center justify-center text-xs font-bold text-ivory/75 hover:text-ivory"
+                      aria-label={`+ ${name}`}
                     >
                       +
                     </button>
@@ -140,9 +191,9 @@ export default function EcommerceCheckoutDemo() {
       </div>
 
       {/* Checkout summary */}
-      <div className="mt-5 rounded-xl border border-white/10 bg-slate-950/70 p-4">
-        <div className="flex items-center justify-between text-xs text-slate-400">
-          <span>Artículos en carrito ({summary.items})</span>
+      <div className="mt-5 rounded-xl border border-charcoal bg-onyx-soft p-3.5 sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ivory/65">
+          <span>{t.cartItems} ({summary.items})</span>
           <button
             type="button"
             onClick={() => {
@@ -151,36 +202,36 @@ export default function EcommerceCheckoutDemo() {
             }}
             className={`rounded-md px-2.5 py-1 font-semibold transition ${
               couponApplied
-                ? "bg-emerald-500/20 text-emerald-300"
-                : "bg-white/5 text-orange-300 hover:bg-white/10"
+                ? "border border-gold/40 bg-gold/15 text-gold"
+                : "border border-charcoal bg-onyx text-gold hover:border-gold/50"
             }`}
           >
-            {couponApplied ? "✓ Cupón MARKEC10 (-10%)" : "Aplicar cupón MARKEC10"}
+            {couponApplied ? t.couponOn : t.couponOff}
           </button>
         </div>
 
-        <div className="mt-3 space-y-1.5 text-xs text-slate-300">
+        <div className="mt-3 space-y-1.5 text-xs text-ivory/80">
           <div className="flex justify-between">
-            <span>Subtotal</span>
+            <span>{t.subtotal}</span>
             <span className="font-mono">${summary.subtotal.toFixed(2)}</span>
           </div>
           {couponApplied && (
-            <div className="flex justify-between text-emerald-400">
-              <span>Descuento (10%)</span>
+            <div className="flex justify-between text-gold">
+              <span>{t.discount}</span>
               <span className="font-mono">-${summary.discount.toFixed(2)}</span>
             </div>
           )}
           <div className="flex justify-between">
-            <span>Envío {summary.subtotal >= 90 ? "(Gratis > $90)" : ""}</span>
+            <span>{t.shipping} {summary.subtotal >= 90 ? t.freeOver : ""}</span>
             <span className="font-mono">${summary.shipping.toFixed(2)}</span>
           </div>
           <div className="flex justify-between">
-            <span>IVA (15%)</span>
+            <span>{t.tax}</span>
             <span className="font-mono">${summary.tax.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between border-t border-white/10 pt-2 text-sm font-bold text-white">
-            <span>Total</span>
-            <span className="font-mono text-orange-300">${summary.total.toFixed(2)}</span>
+          <div className="flex justify-between border-t border-charcoal pt-2 text-sm font-bold text-ivory">
+            <span>{t.total}</span>
+            <span className="font-mono text-gold">${summary.total.toFixed(2)}</span>
           </div>
         </div>
 
@@ -188,21 +239,19 @@ export default function EcommerceCheckoutDemo() {
           type="button"
           onClick={handleCheckout}
           disabled={summary.items === 0}
-          className="mt-4 w-full rounded-xl bg-gradient-to-r from-red-500 to-orange-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-red-500/20 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-40"
+          className="mt-4 w-full rounded-xl bg-crimson px-4 py-2.5 text-xs font-bold text-ivory shadow-lg shadow-crimson/20 transition hover:bg-crimson-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Simular confirmación de pedido
+          {t.checkout}
         </button>
 
         {orderCode && (
-          <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-center text-xs text-emerald-300">
-            Pedido <strong className="font-mono">{orderCode}</strong> creado y listo para despacho en el Panel Admin.
+          <div className="mt-3 rounded-lg border border-gold/40 bg-gold/10 px-3 py-2 text-center text-xs text-gold">
+            {t.orderPrefix} <strong className="font-mono">{orderCode}</strong> {t.orderSuffix}
           </div>
         )}
       </div>
 
-      <p className="mt-4 text-center text-xs text-slate-500">
-        Demo interactivo — catálogo y checkout simulados en tiempo real.
-      </p>
+      <p className="mt-4 text-center text-xs text-ivory/45">{t.footnote}</p>
     </div>
   );
 }

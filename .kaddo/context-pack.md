@@ -35,7 +35,7 @@ Next step: Run `kaddo bootstrap` to create the project knowledge baseline.
 - Draft Work Items: 0
 - Ready Work Items: 0
 - In-progress Work Items: 0
-- Ownership coverage: 1/1
+- Ownership coverage: 4/4
 - Remaining Work Item candidates: 0
 
 ## Next Step Recommendation
@@ -73,6 +73,9 @@ Knowledge maturity — Business: Missing · Product: Missing · Tech: Structured
 
 ### Delivery — Traceable
 - ✓ WI-001.md
+- ✓ WI-002.md
+- ✓ WI-003.md
+- ✓ WI-004.md
 - ✓ roadmap.md
 - ✓ spec-kit-workflow.md
 
@@ -96,7 +99,7 @@ Knowledge maturity — Business: Missing · Product: Missing · Tech: Structured
 
 - Initiatives: 0
 - Work Item candidates: 0
-- Materialized Work Items: 1
+- Materialized Work Items: 4
 - Remaining Work Item candidates: 0
 
 > Qué planeamos construir y por qué.
@@ -108,6 +111,9 @@ No active work items found.
 ## Artifacts and Ownership
 
 - WI-001 [feature] owns: src/config/site.ts, astro.config.mjs, src/layouts/Layout.astro, src/shared/NavBar.astro, src/components/sections/HeroSection.astro, src/components/sections/ServiceCards.astro, src/components/sections/Technologies.astro, src/components/sections/Portfolio.astro, src/components/sections/DemoLab.astro, src/components/sections/Footer.astro, src/components/react/*.tsx, src/pages/demos/index.astro
+- WI-002 [feature] owns: src/styles/tailwind.css, src/config/site.ts, src/data/projects.ts, src/layouts/Layout.astro, src/shared/NavBar.astro, src/components/sections/HeroSection.astro, src/components/sections/ServiceCards.astro, src/components/sections/DemoLab.astro, src/components/sections/Portfolio.astro, src/components/sections/Technologies.astro, src/components/sections/ContactSection.astro, src/components/sections/Footer.astro, src/components/react/*.tsx, src/pages/index.astro, src/pages/demos/index.astro, public/projects/*.svg
+- WI-003 [feature] owns: public/favicon.svg, public/robots.txt, public/llms.txt, public/og-image.png, public/og-image.svg, public/site.webmanifest, vercel.json, astro.config.mjs, src/config/site.ts, src/data/faq.ts, src/layouts/Layout.astro, src/shared/NavBar.astro, src/components/sections/FaqSection.astro, src/components/sections/HeroSection.astro, src/components/sections/Portfolio.astro, src/components/sections/ContactSection.astro, src/components/sections/Footer.astro, src/components/react/ContactForm.tsx, src/components/react/CreditScoreDemo.tsx, src/components/react/MiniDashboard.tsx, src/pages/index.astro, src/pages/demos/index.astro
+- WI-004 [feature] owns: src/i18n/translations.ts, src/pages/en/index.astro, src/pages/en/demos/index.astro, src/shared/WhatsAppFloat.astro, src/shared/NavBar.astro, src/layouts/Layout.astro, src/config/site.ts, src/data/projects.ts, src/data/faq.ts, src/components/sections/*.astro, src/components/react/*.tsx, public/llms.txt
 
 ## Skills
 
@@ -132,11 +138,6 @@ Read full skill definitions in `knowledge/skills/` or via the Kaddo MCP server (
 - Bootstrap baseline is incomplete.
 - Missing business knowledge.
 - Missing product knowledge.
-
-
-### Metadata Health
-
-- `knowledge/delivery/work-items/WI-001.md`: Legacy status `done` detected. Canonical status is `completed`.
 
 ## Recommended Agent Handoff
 

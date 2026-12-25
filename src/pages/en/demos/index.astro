@@ -1,0 +1,41 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import CreditScoreDemo from '../../../components/react/CreditScoreDemo';
+import MiniDashboard from '../../../components/react/MiniDashboard';
+import EcommerceCheckoutDemo from '../../../components/react/EcommerceCheckoutDemo';
+import InvoiceShippingDemo from '../../../components/react/InvoiceShippingDemo';
+import { ui } from '../../../i18n/translations';
+
+const d = ui.en.demos;
+---
+
+<Layout
+  lang="en"
+  title={ui.en.seo.demosTitle}
+  description={ui.en.seo.demosDescription}
+  breadcrumbs={[
+    { name: "Home", url: "/en/" },
+    { name: "Demo Lab", url: "/en/demos/" },
+  ]}
+>
+  <section class="min-h-screen bg-onyx pt-28 pb-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="text-sm font-semibold uppercase tracking-widest text-gold">{d.eyebrow}</span>
+        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-ivory sm:text-4xl lg:text-5xl">
+          {d.pageTitleStart} <span class="text-gold-light">{d.pageTitleHighlight}</span>
+        </h1>
+        <p class="mt-4 text-lg text-ivory/70">
+          {d.pageSubtitle}
+        </p>
+      </div>
+
+      <div class="mt-16 grid gap-10 lg:grid-cols-2">
+        <EcommerceCheckoutDemo client:load lang="en" />
+        <InvoiceShippingDemo client:load lang="en" />
+        <CreditScoreDemo client:load lang="en" />
+        <MiniDashboard client:load lang="en" />
+      </div>
+    </div>
+  </section>
+</Layout>

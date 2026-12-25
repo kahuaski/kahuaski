@@ -1,0 +1,50 @@
+---
+/**
+ * FAQ Section — Answer-Engine Ready (SEO + GEO), synced with FAQPage JSON-LD in Layout.astro (ES/EN).
+ */
+import { getFaqs } from "../../data/faq";
+import { ui, type Locale } from "../../i18n/translations";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "es" } = Astro.props;
+const f = ui[lang].faq;
+const faqs = getFaqs(lang);
+---
+
+<section id="faq" class="border-t border-charcoal/10 bg-ivory py-20 sm:py-24">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-sm font-semibold uppercase tracking-widest text-crimson-dark">{f.eyebrow}</span>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-onyx sm:text-4xl">
+        {f.titleStart} <span class="text-crimson-dark">{f.titleHighlight}</span>
+      </h2>
+      <p class="mt-3 text-base text-charcoal/85">
+        {f.subtitle}
+      </p>
+    </div>
+
+    <div class="mt-12 space-y-4">
+      {faqs.map((item, idx) => (
+        <details
+          open={idx === 0}
+          class="group rounded-2xl border border-charcoal/15 bg-white p-5 shadow-xs transition open:border-gold-dark/40 sm:p-6"
+        >
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-onyx">
+            <span>{item.question}</span>
+            <span aria-hidden="true" class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-charcoal/15 bg-ivory text-crimson-dark transition group-open:rotate-45">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </span>
+          </summary>
+          <p class="mt-4 text-sm leading-relaxed text-charcoal">
+            {item.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

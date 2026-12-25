@@ -1,46 +1,54 @@
 ---
 /**
- * Demo Lab Section — Interactive React islands.
- * Uses Astro's Islands Architecture: static page, hydrated demos.
+ * Demo Lab Section — Interactive React islands in Onyx / Crimson / Gold (ES/EN).
  */
 import CreditScoreDemo from "../react/CreditScoreDemo";
 import MiniDashboard from "../react/MiniDashboard";
 import EcommerceCheckoutDemo from "../react/EcommerceCheckoutDemo";
 import InvoiceShippingDemo from "../react/InvoiceShippingDemo";
+import { ui, type Locale } from "../../i18n/translations";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "es" } = Astro.props;
+const d = ui[lang].demos;
+const demosHref = lang === "en" ? "/en/demos/" : "/demos/";
 ---
 
-<section id="demos" class="relative overflow-hidden bg-slate-900 py-24 sm:py-32">
-  <!-- Gradient orbs -->
-  <div class="pointer-events-none absolute -left-48 top-0 h-96 w-96 rounded-full bg-red-600/10 blur-3xl"></div>
-  <div class="pointer-events-none absolute -right-48 bottom-0 h-96 w-96 rounded-full bg-orange-600/10 blur-3xl"></div>
+<section id="demos" class="relative overflow-hidden border-y border-charcoal/80 bg-onyx-soft py-24 sm:py-32">
+  <!-- Subtle ambient glows -->
+  <div aria-hidden="true" class="pointer-events-none absolute -left-48 top-0 h-96 w-96 rounded-full bg-crimson/10 blur-3xl"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute -right-48 bottom-0 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
 
-  <div class="relative mx-auto max-w-7xl px-6">
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <!-- Header -->
     <div class="mx-auto max-w-2xl text-center">
-      <span class="text-sm font-semibold uppercase tracking-widest text-red-400">Demo Lab</span>
-      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-        Toca, prueba, <span class="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">convéncete</span>
+      <span class="text-sm font-semibold uppercase tracking-widest text-gold">{d.eyebrow}</span>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-ivory sm:text-4xl lg:text-5xl">
+        {d.titleStart} <span class="text-gold-light">{d.titleHighlight}</span>
       </h2>
-      <p class="mt-4 text-lg text-slate-400">
-        Interactúa con módulos reales inspirados en nuestras plataformas de E‑commerce (MarkEc), Facturación/Envíos y Fintech.
+      <p class="mt-4 text-lg text-ivory/70">
+        {d.subtitle}
       </p>
     </div>
 
     <!-- Demos grid -->
     <div class="mt-16 grid gap-10 lg:grid-cols-2">
-      <EcommerceCheckoutDemo client:visible />
-      <InvoiceShippingDemo client:visible />
-      <CreditScoreDemo client:visible />
-      <MiniDashboard client:visible />
+      <EcommerceCheckoutDemo client:visible lang={lang} />
+      <InvoiceShippingDemo client:visible lang={lang} />
+      <CreditScoreDemo client:visible lang={lang} />
+      <MiniDashboard client:visible lang={lang} />
     </div>
 
     <div class="mt-12 text-center">
       <a
-        href="/demos"
-        class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+        href={demosHref}
+        class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-onyx px-6 py-3 text-sm font-bold text-ivory transition hover:border-gold hover:text-gold"
       >
-        Abrir vista dedicada de Demo Lab
-        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        {d.openDedicated}
+        <svg aria-hidden="true" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
       </a>
     </div>
   </div>

@@ -2,42 +2,273 @@
 import "../styles/tailwind.css";
 import NavBar from "../shared/NavBar.astro";
 import Footer from "../components/sections/Footer.astro";
+import WhatsAppFloat from "../shared/WhatsAppFloat.astro";
 import { siteConfig } from "../config/site";
+import { getProjects } from "../data/projects";
+import { getFaqs } from "../data/faq";
+import { ui, type Locale } from "../i18n/translations";
+
+interface BreadcrumbItem {
+	name: string;
+	url: string;
+}
 
 interface Props {
+	lang?: Locale;
 	title?: string;
 	description?: string;
+	includeFaqSchema?: boolean;
+	breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
-	title = siteConfig.seo.title,
-	description = siteConfig.seo.description,
+	lang = "es",
+	title = ui[lang].seo.title,
+	description = ui[lang].seo.description,
+	includeFaqSchema = false,
+	breadcrumbs = [],
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).toString();
+const t = ui[lang];
+const projects = getProjects(lang);
+const faqs = getFaqs(lang);
+
+const normalizedPath = Astro.url.pathname.endsWith("/")
+	? Astro.url.pathname
+	: `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(normalizedPath, siteConfig.url).toString();
+const ogImageUrl = new URL(siteConfig.seo.ogImage, siteConfig.url).toString();
+
+const esPath = normalizedPath.startsWith("/en/")
+	? normalizedPath.replace(/^\/en/, "") || "/"
+	: normalizedPath;
+const enPath = normalizedPath.startsWith("/en/")
+	? normalizedPath
+	: normalizedPath === "/"
+		? "/en/"
+		: `/en${normalizedPath}`;
+const esUrl = new URL(esPath, siteConfig.url).toString();
+const enUrl = new URL(enPath, siteConfig.url).toString();
+
+const sameAs = [siteConfig.socials.github, siteConfig.socials.linkedin].filter(Boolean);
+
+const jsonLdGraph: Record<string, unknown>[] = [
+	{
+		"@type": "Person",
+		"@id": `${siteConfig.url}/#person`,
+		name: siteConfig.brand.name,
+		alternateName: siteConfig.brand.shortName,
+		jobTitle: lang === "en" ? "Full-Stack Software Engineer" : siteConfig.brand.tagline,
+		url: siteConfig.url,
+		email: `mailto:${siteConfig.contact.email}`,
+		telephone: siteConfig.contact.whatsapp,
+		image: ogImageUrl,
+		address: {
+			"@type": "PostalAddress",
+			addressLocality: siteConfig.contact.city,
+			addressRegion: "Imbabura",
+			addressCountry: siteConfig.contact.country,
+		},
+		knowsAbout: [
+			"Full Stack Software Engineering",
+			"Next.js",
+			"Astro",
+			"React",
+			"TypeScript",
+			"Tailwind CSS",
+			"Atomic Design",
+			"Java",
+			"Spring Boot",
+			"Node.js",
+			"Python",
+			"Hexagonal Architecture",
+			"Clean Code",
+			"Apache Kafka",
+			"AWS",
+			"Terraform",
+			"CI/CD Continuous Deployment",
+			"Docker",
+			"k6 Load Testing",
+			"Unit Testing",
+			"AI Agent Workflow Automation",
+			"Scrum Agile Delivery",
+			"Technical SEO & Search Indexing",
+			"PostgreSQL",
+			"Oracle Database",
+			"Multi-tenant SaaS",
+			"E-commerce Architecture",
+			"Fintech Credit Scoring",
+		],
+		sameAs,
+	},
+	{
+		"@type": "ProfessionalService",
+		"@id": `${siteConfig.url}/#service`,
+		name: `${siteConfig.brand.name} — ${t.footer.tagline}`,
+		url: canonicalUrl,
+		description,
+		email: siteConfig.contact.email,
+		telephone: siteConfig.contact.whatsapp,
+		image: ogImageUrl,
+		founder: { "@id": `${siteConfig.url}/#person` },
+		areaServed: ["United States", "Ecuador", "Latin America"],
+		address: {
+			"@type": "PostalAddress",
+			addressLocality: siteConfig.contact.city,
+			addressRegion: "Imbabura",
+			addressCountry: siteConfig.contact.country,
+		},
+		hasOfferCatalog: {
+			"@type": "OfferCatalog",
+			name: lang === "en" ? "Full-Stack Engineering Services" : "Servicios de Ingeniería de Software Full Stack",
+			itemListElement: t.services.items.map((svc) => ({
+				"@type": "Offer",
+				itemOffered: {
+					"@type": "Service",
+					name: svc.title,
+					description: svc.description,
+				},
+			})),
+		},
+	},
+	{
+		"@type": "WebSite",
+		"@id": `${siteConfig.url}/#website`,
+		url: siteConfig.url,
+		name: siteConfig.brand.name,
+		description,
+		inLanguage: lang,
+		publisher: { "@id": `${siteConfig.url}/#person` },
+	},
+	{
+		"@type": "ItemList",
+		"@id": `${siteConfig.url}/#portfolio`,
+		name: lang === "en" ? "Production Projects by Ruray Kahuaski" : "Proyectos en producción de Ruray Kahuaski",
+		itemListElement: projects.map((project, idx) => ({
+			"@type": "ListItem",
+			position: idx + 1,
+			item: {
+				"@type": "SoftwareApplication",
+				name: project.title,
+				applicationCategory: project.category,
+				operatingSystem: "Web",
+				description: `${project.problem} ${project.solution}`,
+				creator: { "@id": `${siteConfig.url}/#person` },
+				url: project.links.find((l) => l.external)?.href ?? `${canonicalUrl}#portafolio`,
+			},
+		})),
+	},
+];
+
+if (includeFaqSchema) {
+	jsonLdGraph.push({
+		"@type": "FAQPage",
+		"@id": `${canonicalUrl}#faq`,
+		mainEntity: faqs.map((item) => ({
+			"@type": "Question",
+			name: item.question,
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: item.answer,
+			},
+		})),
+	});
+}
+
+if (breadcrumbs.length > 0) {
+	jsonLdGraph.push({
+		"@type": "BreadcrumbList",
+		itemListElement: breadcrumbs.map((crumb, idx) => ({
+			"@type": "ListItem",
+			position: idx + 1,
+			name: crumb.name,
+			item: new URL(crumb.url, siteConfig.url).toString(),
+		})),
+	});
+}
+
+const structuredData = JSON.stringify({
+	"@context": "https://schema.org",
+	"@graph": jsonLdGraph,
+});
+
+const googleFontsUrl =
+	"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap";
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" href={siteConfig.brand.logo} />
-		<link rel="shortcut icon" href={siteConfig.brand.logo} />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#121212" />
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+		<meta name="author" content={siteConfig.brand.name} />
+		<meta name="geo.region" content="EC-I" />
+		<meta name="geo.placename" content={siteConfig.contact.city} />
+
+		<link rel="icon" type="image/svg+xml" href={siteConfig.brand.favicon} />
+		<link rel="alternate icon" href={siteConfig.brand.legacyFavicon} />
+		<link rel="apple-touch-icon" href={siteConfig.brand.favicon} />
+		<link rel="manifest" href="/site.webmanifest" />
+		<link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+		<link rel="alternate" hreflang="es" href={esUrl} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="x-default" href={esUrl} />
 		<meta name="generator" content={Astro.generator} />
+
+		<!-- Non-blocking Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href={googleFontsUrl} media="print" onload="this.media='all'" />
+		<noscript><link rel="stylesheet" href={googleFontsUrl} /></noscript>
+
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalUrl} />
-		<meta property="og:title" content={siteConfig.seo.ogTitle} />
-		<meta property="og:description" content={siteConfig.seo.ogDescription} />
-		<meta property="og:url" content={canonicalUrl} />
+
+		{siteConfig.seo.googleSiteVerification && (
+			<meta name="google-site-verification" content={siteConfig.seo.googleSiteVerification} />
+		)}
+		{siteConfig.seo.bingSiteVerification && (
+			<meta name="msvalidate.01" content={siteConfig.seo.bingSiteVerification} />
+		)}
+
+		<!-- Open Graph -->
+		<meta property="og:site_name" content={siteConfig.brand.name} />
+		<meta property="og:locale" content={lang === "en" ? "en_US" : "es_EC"} />
+		<meta property="og:locale:alternate" content={lang === "en" ? "es_EC" : "en_US"} />
 		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={`${siteConfig.brand.name} — ${t.footer.tagline}`} />
+
+		<!-- Twitter / X Cards -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+
+		<!-- Structured Data (SEO & GEO) -->
+		<script type="application/ld+json" set:html={structuredData} />
 	</head>
-	<body class="min-h-screen bg-slate-950 text-slate-100 antialiased font-sans">
-		<NavBar />
-		<main>
+	<body class="min-h-screen bg-onyx text-ivory antialiased font-sans">
+		<a
+			href="#main-content"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-onyx focus:shadow-lg"
+		>
+			{t.skipLink}
+		</a>
+		<NavBar lang={lang} />
+		<main id="main-content" tabindex="-1">
 			<slot />
 		</main>
-		<Footer />
+		<Footer lang={lang} />
+		<WhatsAppFloat lang={lang} />
 	</body>
 </html>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#121212"/>
+      <stop offset="100%" stop-color="#1A1A1A"/>
+    </linearGradient>
+    <radialGradient id="goldGlow" cx="26%" cy="32%" r="45%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="redGlow" cx="82%" cy="74%" r="44%">
+      <stop offset="0%" stop-color="#C82323" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#C82323" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C82323"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#goldGlow)"/>
+  <rect width="1280" height="720" fill="url(#redGlow)"/>
+
+  <!-- Enterprise Dashboard Frame -->
+  <g transform="translate(88, 76)">
+    <rect width="1104" height="568" rx="24" fill="#181818" stroke="#333333" stroke-width="2"/>
+    <!-- Header -->
+    <rect width="1104" height="56" rx="24" fill="#202020"/>
+    <rect y="30" width="1104" height="26" fill="#202020"/>
+    <text x="32" y="34" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="14" font-weight="800">FINTECH RISK &amp; COLLECTIONS ENGINE</text>
+    <rect x="860" y="14" width="212" height="28" rx="14" fill="#121212" stroke="#D4AF37" stroke-opacity="0.45"/>
+    <text x="880" y="32" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Java/Spring · Cloud Run</text>
+
+    <!-- Left Column: Credit Score Gauge -->
+    <g transform="translate(32, 84)">
+      <rect width="340" height="452" rx="18" fill="#121212" stroke="#333333"/>
+      <text x="24" y="36" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="11" font-weight="700">MOTOR DE SCORING</text>
+      <text x="24" y="60" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Evaluación Crediticia</text>
+
+      <!-- Radial Gauge -->
+      <g transform="translate(170, 206)">
+        <circle r="92" fill="none" stroke="#2A2A2A" stroke-width="16"/>
+        <circle r="92" fill="none" stroke="url(#gaugeGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="455 578" transform="rotate(-90)"/>
+        <text y="6" text-anchor="middle" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="44" font-weight="800">785</text>
+        <text y="34" text-anchor="middle" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="13" font-weight="700">RIESGO BAJO · A+</text>
+      </g>
+
+      <!-- Processing Speed Pill -->
+      <rect x="24" y="344" width="292" height="84" rx="14" fill="#1C1C1C" stroke="#333333"/>
+      <text x="42" y="372" fill="#F7F5F0" fill-opacity="0.6" font-family="system-ui, sans-serif" font-size="11">TIEMPO DE EVALUACIÓN</text>
+      <text x="42" y="408" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="24" font-weight="800">48h <tspan fill="#D4AF37">→</tspan> <tspan fill="#C82323">3 min</tspan></text>
+    </g>
+
+    <!-- Right Top: KPIs -->
+    <g transform="translate(396, 84)">
+      <rect width="214" height="108" rx="16" fill="#1F1F1F" stroke="#D4AF37" stroke-opacity="0.4"/>
+      <text x="18" y="32" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="11" font-weight="700">RECUPERACIÓN</text>
+      <text x="18" y="72" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="30" font-weight="800">+28%</text>
+      <text x="18" y="94" fill="#F7F5F0" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="11">Cartera vencida</text>
+
+      <rect x="230" width="214" height="108" rx="16" fill="#1F1F1F" stroke="#333333"/>
+      <text x="248" y="32" fill="#F7F5F0" fill-opacity="0.6" font-family="system-ui, sans-serif" font-size="11" font-weight="700">REPORTES DIARIOS</text>
+      <text x="248" y="72" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="30" font-weight="800">100%</text>
+      <text x="248" y="94" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="11">JasperReports Auto</text>
+
+      <rect x="460" width="216" height="108" rx="16" fill="#1F1F1F" stroke="#C82323" stroke-opacity="0.45"/>
+      <text x="478" y="32" fill="#F7F5F0" fill-opacity="0.6" font-family="system-ui, sans-serif" font-size="11" font-weight="700">BASE DE DATOS</text>
+      <text x="478" y="72" fill="#F7F5F0" font-family="ui-monospace, monospace" font-size="22" font-weight="800">PG + Oracle</text>
+      <text x="478" y="94" fill="#F7F5F0" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="11">Alta disponibilidad</text>
+    </g>
+
+    <!-- Right Middle: Portfolio Recovery Bar Chart -->
+    <g transform="translate(396, 212)">
+      <rect width="676" height="196" rx="18" fill="#121212" stroke="#333333"/>
+      <text x="24" y="34" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Recuperación de Cartera &amp; Priorización</text>
+      <g transform="translate(30, 56)">
+        <rect x="0" y="78" width="44" height="44" rx="6" fill="#333333"/>
+        <rect x="64" y="64" width="44" height="58" rx="6" fill="#333333"/>
+        <rect x="128" y="54" width="44" height="68" rx="6" fill="#C82323" fill-opacity="0.65"/>
+        <rect x="192" y="48" width="44" height="74" rx="6" fill="#C82323" fill-opacity="0.8"/>
+        <rect x="256" y="36" width="44" height="86" rx="6" fill="#C82323"/>
+        <rect x="320" y="42" width="44" height="80" rx="6" fill="#D4AF37" fill-opacity="0.7"/>
+        <rect x="384" y="24" width="44" height="98" rx="6" fill="#D4AF37" fill-opacity="0.85"/>
+        <rect x="448" y="18" width="44" height="104" rx="6" fill="#D4AF37"/>
+        <rect x="512" y="10" width="44" height="112" rx="6" fill="#C82323"/>
+        <rect x="576" y="4" width="44" height="118" rx="6" fill="#D4AF37"/>
+      </g>
+    </g>
+
+    <!-- Right Bottom: Risk Queue -->
+    <g transform="translate(396, 428)">
+      <rect width="676" height="108" rx="16" fill="#1F1F1F" stroke="#333333"/>
+      <text x="22" y="32" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Cola de Cobranza Priorizada</text>
+      <line x1="22" y1="46" x2="654" y2="46" stroke="#333333"/>
+      <text x="22" y="72" fill="#D4AF37" font-family="ui-monospace, monospace" font-size="12">SCORE 785</text>
+      <text x="124" y="72" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="12">Corporación Andina · Aprobación automática</text>
+      <rect x="546" y="56" width="104" height="22" rx="11" fill="#D4AF37" fill-opacity="0.18"/>
+      <text x="568" y="71" fill="#D4AF37" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Aprobado</text>
+
+      <text x="22" y="96" fill="#C82323" font-family="ui-monospace, monospace" font-size="12">SCORE 512</text>
+      <text x="124" y="96" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="12">Cartera Mora 30d · Alerta de gestión temprana</text>
+      <rect x="546" y="80" width="104" height="22" rx="11" fill="#C82323" fill-opacity="0.22"/>
+      <text x="568" y="95" fill="#F7F5F0" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Prioritario</text>
+    </g>
+  </g>
+</svg>

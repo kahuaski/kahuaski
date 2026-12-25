@@ -1,0 +1,23 @@
+{
+  "name": "Ruray Kahuaski — Ingeniería de Software Full Stack",
+  "short_name": "Kahuaski",
+  "description": "Portafolio de ingeniería Full Stack en Ecuador (Latam y EE.UU.): plataformas E-commerce, SaaS multi-tenant, Fintech y webs rápidas.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/kahuaski.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}
