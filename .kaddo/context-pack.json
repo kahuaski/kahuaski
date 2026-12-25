@@ -1,0 +1,402 @@
+{
+  "version": "1",
+  "generatedAt": "2026-12-25T20:40:19.977Z",
+  "project": {
+    "name": "webkahuaski",
+    "state": "pre-ai",
+    "mode": "standard",
+    "teamSize": "indie",
+    "structure": "monorepo",
+    "language": "Spanish"
+  },
+  "scan": {
+    "available": true,
+    "languages": [
+      "typescript"
+    ],
+    "frameworks": [],
+    "packageManagers": [
+      "pnpm"
+    ],
+    "sourceDirectories": [
+      "src"
+    ],
+    "migrationDirectories": [],
+    "contractFiles": [],
+    "infrastructureFiles": []
+  },
+  "knowledge": {
+    "summary": "> Qué es cierto sobre este producto en este momento.",
+    "roadmapSummary": "> Qué planeamos construir y por qué.",
+    "inventoryAvailable": true,
+    "workItems": [],
+    "activeWorkItems": [],
+    "completedWorkItems": [],
+    "archivedWorkItems": [],
+    "allWorkItems": [],
+    "artifacts": []
+  },
+  "layers": [
+    {
+      "layer": "Business",
+      "status": "Missing",
+      "detected": []
+    },
+    {
+      "layer": "Product",
+      "status": "Missing",
+      "detected": []
+    },
+    {
+      "layer": "Tech",
+      "status": "Structured",
+      "detected": [
+        "knowledge.md"
+      ]
+    },
+    {
+      "layer": "Delivery",
+      "status": "Partial",
+      "detected": [
+        "roadmap.md",
+        "spec-kit-workflow.md"
+      ]
+    }
+  ],
+  "knowledgeQuality": {
+    "business": {
+      "status": "Missing",
+      "artifacts": {
+        "knowledge/business/business.md": "missing"
+      }
+    },
+    "product": {
+      "status": "Missing",
+      "artifacts": {
+        "knowledge/product/product.md": "missing",
+        "knowledge/product/capabilities.md": "missing"
+      }
+    },
+    "tech": {
+      "status": "Structured",
+      "artifacts": {
+        "knowledge/tech/codebase.md": "missing",
+        "knowledge/tech/current-state.md": "missing"
+      }
+    },
+    "delivery": {
+      "status": "Partial",
+      "artifacts": {
+        "knowledge/delivery/roadmap.md": "weak"
+      }
+    }
+  },
+  "roadmap": {
+    "present": true,
+    "initiatives": 0,
+    "work_item_candidates": 0,
+    "materialized_work_items": 0,
+    "remaining_work_item_candidates": 0,
+    "candidates": 0,
+    "materialized": 0,
+    "remaining": 0
+  },
+  "phase": {
+    "phase": "Setup",
+    "reasons": [
+      "The knowledge baseline is incomplete."
+    ],
+    "recommendedAgents": [],
+    "nextStep": "Run `kaddo bootstrap` to create the project knowledge baseline.",
+    "llmInstructions": [
+      "Run `kaddo bootstrap` before using agent handoff.",
+      "Do not ask an LLM to generate baseline knowledge until bootstrap files exist."
+    ]
+  },
+  "nextStepRecommendation": {
+    "id": "bootstrap",
+    "phase": "Setup",
+    "label": "Run `kaddo bootstrap` to create the project knowledge baseline.",
+    "command": "kaddo bootstrap",
+    "reason": "The knowledge baseline is incomplete."
+  },
+  "deliveryState": {
+    "phase": "Setup",
+    "draft_work_items": 0,
+    "refined_draft_work_items": 0,
+    "refined_draft_ids": [],
+    "ready_work_items": 0,
+    "ready_work_item_ids": [],
+    "ready_multirepo_wi_ids": [],
+    "in_progress_work_items": 0,
+    "blocked_work_items": 0,
+    "total_work_items": 0,
+    "ownership_coverage": "0/0",
+    "remaining_work_item_candidates": 0,
+    "decision_candidates": 0,
+    "accepted_adrs": 0,
+    "adapters_installed": 1
+  },
+  "techDecisions": {
+    "status": "none",
+    "candidates": 0,
+    "adrs": 0,
+    "draft_adrs": 0,
+    "accepted_adrs": 0,
+    "candidate_list": [],
+    "candidates_source": null,
+    "candidates_legacy_location": false,
+    "candidates_both_exist": false
+  },
+  "techKnowledge": {
+    "core": {
+      "current-state.md": false,
+      "codebase.md": false
+    },
+    "decisions": {
+      "adrs": 0,
+      "dir": false
+    },
+    "discovery": {
+      "architecture-notes.md": false,
+      "decision-candidates.md": false,
+      "legacyLocation": false
+    }
+  },
+  "roadmapQuality": {
+    "initiatives": {
+      "total": 0,
+      "grounded": 0,
+      "with_related_domain": 0,
+      "with_related_capability": 0,
+      "with_source_signals": 0,
+      "needs_refinement": false,
+      "items": []
+    },
+    "work_item_candidates": {
+      "total": 0,
+      "with_source_initiative": 0,
+      "with_related_domain": 0,
+      "with_related_capability": 0
+    }
+  },
+  "installedAssets": {
+    "version": "3.143.1",
+    "agents": {
+      "total": 21,
+      "installed": 9,
+      "outdated": 0,
+      "unknown_version": 0,
+      "modified": 0
+    },
+    "skills": {
+      "total": 12,
+      "installed": 11,
+      "outdated": 0,
+      "unknown_version": 0,
+      "modified": 0
+    }
+  },
+  "workItemSummary": {
+    "total": 0,
+    "active": 0,
+    "draft": 0,
+    "ready": 0,
+    "in_progress": 0,
+    "blocked": 0,
+    "completed": 0,
+    "archived": 0,
+    "summary": "none"
+  },
+  "deliveryMix": {},
+  "external": [],
+  "graph": null,
+  "graphHints": null,
+  "skills": [
+    "adr-writing",
+    "evidence-verification",
+    "graph-metadata-review",
+    "implementation-planning",
+    "knowledge-consolidation",
+    "learning-capture",
+    "legacy-risk-assessment",
+    "module-context-refinement",
+    "ownership-suggestion",
+    "poc-report-writing",
+    "work-item-refinement"
+  ],
+  "scanSignals": {
+    "auth": [],
+    "payments": [],
+    "webhooks": [],
+    "storage": [],
+    "background_jobs": [],
+    "email": [],
+    "database": [],
+    "migrations": [],
+    "api_routes": [],
+    "tests": [
+      {
+        "type": "tests",
+        "label": "No test directory detected",
+        "confidence": "high",
+        "evidence": [],
+        "recommended_review": "Confirm how this project is validated before production changes."
+      }
+    ],
+    "security": [],
+    "infrastructure": [],
+    "external_integrations": [],
+    "environment": []
+  },
+  "projectRoute": {
+    "type": "pre-ai",
+    "currentStep": "bootstrap",
+    "completed": 2,
+    "total": 13,
+    "progressPercent": 15,
+    "steps": [
+      {
+        "id": "enable-kaddo",
+        "label": "Enable Kaddo",
+        "status": "done",
+        "evidence": [
+          ".kaddo/config.yml"
+        ]
+      },
+      {
+        "id": "scan-repository",
+        "label": "Scan repository",
+        "status": "warning",
+        "evidence": [
+          ".kaddo/scan.json"
+        ],
+        "reason": "Scan has warnings (e.g. no test directory detected).",
+        "command": "kaddo scan"
+      },
+      {
+        "id": "bootstrap",
+        "label": "Bootstrap knowledge baseline",
+        "status": "current",
+        "command": "kaddo bootstrap",
+        "reason": "The knowledge baseline is incomplete."
+      },
+      {
+        "id": "define-business",
+        "label": "Define business context",
+        "status": "next",
+        "agent": "business-agent"
+      },
+      {
+        "id": "define-product",
+        "label": "Define product context",
+        "status": "pending",
+        "agent": "capability-agent"
+      },
+      {
+        "id": "discover-capabilities",
+        "label": "Discover capabilities",
+        "status": "pending",
+        "agent": "capability-agent"
+      },
+      {
+        "id": "describe-architecture",
+        "label": "Describe current architecture",
+        "status": "pending",
+        "agent": "architecture-agent"
+      },
+      {
+        "id": "capture-technical-decisions",
+        "label": "Capture technical decisions",
+        "status": "optional",
+        "reason": "No decision candidates found."
+      },
+      {
+        "id": "create-work-source",
+        "label": "Create or connect work source",
+        "status": "done",
+        "evidence": [
+          "knowledge/delivery/roadmap.md"
+        ]
+      },
+      {
+        "id": "materialize-work-item",
+        "label": "Materialize first Work Item",
+        "status": "pending"
+      },
+      {
+        "id": "refine-work-item",
+        "label": "Refine Work Item",
+        "status": "pending"
+      },
+      {
+        "id": "suggest-ownership",
+        "label": "Suggest ownership",
+        "status": "pending"
+      },
+      {
+        "id": "resolve-adrs",
+        "label": "Resolve ADRs if needed",
+        "status": "optional"
+      },
+      {
+        "id": "prepare-implementation",
+        "label": "Prepare implementation",
+        "status": "pending"
+      },
+      {
+        "id": "run-guard",
+        "label": "Run guard",
+        "status": "pending"
+      },
+      {
+        "id": "capture-learning",
+        "label": "Capture learning",
+        "status": "optional",
+        "reason": "Project is still in early discovery."
+      }
+    ]
+  },
+  "metadataHealth": {
+    "findings": [
+      {
+        "file": "knowledge/delivery/roadmap.md",
+        "field": "generated_by",
+        "issue": "missing",
+        "detail": "Missing `generated_by` in frontmatter."
+      },
+      {
+        "file": "knowledge/delivery/roadmap.md",
+        "field": "template_version",
+        "issue": "missing",
+        "detail": "Missing `template_version` in frontmatter."
+      }
+    ],
+    "healthy": 0,
+    "drifted": 1
+  },
+  "mappedModules": [],
+  "moduleStatuses": {},
+  "affectedModuleContexts": {},
+  "isModuleRepo": false,
+  "missing": [
+    "No work items found."
+  ],
+  "handoff": {
+    "recommendedAgents": [],
+    "nextSteps": [
+      "Run `kaddo bootstrap` to create the project knowledge baseline."
+    ],
+    "instructions": [
+      "No agent handoff yet.",
+      "Run `kaddo bootstrap` first to create the baseline files."
+    ],
+    "operatingRules": [
+      "**Never run `git commit`, `git push` or `git merge` without explicit human confirmation.**",
+      "Never push or merge automatically — ever. Suggest a Conventional Commit message and wait.",
+      "When implementing a Work Item, create a branch FIRST (per the project Git strategy, `.kaddo/git.yml`, default `feature/<id>-<slug>`). Never work directly on `main`.",
+      "After significant changes run `kaddo scan`, `kaddo owners suggest` and `kaddo guard`, and update the affected knowledge (ADR / capabilities / current-state).",
+      "Kaddo itself never calls an LLM and never runs git — every git action is the human’s."
+    ]
+  }
+}

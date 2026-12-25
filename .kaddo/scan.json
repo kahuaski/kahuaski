@@ -1,0 +1,62 @@
+{
+  "version": "1",
+  "generatedAt": "2026-12-25T20:39:39.078Z",
+  "project": {
+    "state": "pre-ai",
+    "structure": "monorepo",
+    "teamSize": "indie"
+  },
+  "detected": {
+    "languages": [
+      "typescript"
+    ],
+    "frameworks": [],
+    "packageManagers": [
+      "pnpm"
+    ],
+    "sourceDirectories": [
+      "src"
+    ],
+    "migrationDirectories": [],
+    "contractFiles": [],
+    "infrastructureFiles": [],
+    "testDirectories": []
+  },
+  "signals": {
+    "auth": [],
+    "payments": [],
+    "webhooks": [],
+    "storage": [],
+    "background_jobs": [],
+    "email": [],
+    "database": [],
+    "migrations": [],
+    "api_routes": [],
+    "tests": [
+      {
+        "type": "tests",
+        "label": "No test directory detected",
+        "confidence": "high",
+        "evidence": [],
+        "recommended_review": "Confirm how this project is validated before production changes."
+      }
+    ],
+    "security": [],
+    "infrastructure": [],
+    "external_integrations": [],
+    "environment": []
+  },
+  "suggestions": {
+    "possibleDomains": [
+      "layouts",
+      "pages",
+      "shared"
+    ],
+    "openQuestions": [
+      "Confirm whether the 'layouts' domain reflects a real bounded context.",
+      "Confirm whether the 'pages' domain reflects a real bounded context.",
+      "Confirm whether the 'shared' domain reflects a real bounded context.",
+      "No test directory detected — confirm how this project is tested."
+    ]
+  }
+}
