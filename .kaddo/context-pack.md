@@ -29,21 +29,38 @@ Reason:
 
 Next step: Run `kaddo bootstrap` to create the project knowledge baseline.
 
+## Delivery State
+
+- Phase: Setup
+- Draft Work Items: 0
+- Ready Work Items: 0
+- In-progress Work Items: 0
+- Ownership coverage: 1/1
+- Remaining Work Item candidates: 0
+
+## Next Step Recommendation
+
+- Run `kaddo bootstrap` to create the project knowledge baseline.
+  - id: bootstrap
+  - reason: The knowledge baseline is incomplete.
+  - command: `kaddo bootstrap`
+
 ## Project Route
 
-Route: pre-ai · Progress: 2/13
+Route: pre-ai · Progress: 6/14
 
 Current:
 - Bootstrap knowledge baseline
 
 Warnings:
 - Scan repository — Scan has warnings (e.g. no test directory detected).
+- Create or connect work source — Some Work Items have no source metadata.
 
 ## Knowledge Layers
 
 Project knowledge is organized in four layers: **Business → Product → Tech → Delivery**.
 
-Knowledge maturity — Business: Missing · Product: Missing · Tech: Structured · Delivery: Partial
+Knowledge maturity — Business: Missing · Product: Missing · Tech: Structured · Delivery: Traceable
 
 ### Business — Missing
 - ✗ none
@@ -54,7 +71,8 @@ Knowledge maturity — Business: Missing · Product: Missing · Tech: Structured
 ### Tech — Structured
 - ✓ knowledge.md
 
-### Delivery — Partial
+### Delivery — Traceable
+- ✓ WI-001.md
 - ✓ roadmap.md
 - ✓ spec-kit-workflow.md
 
@@ -78,7 +96,7 @@ Knowledge maturity — Business: Missing · Product: Missing · Tech: Structured
 
 - Initiatives: 0
 - Work Item candidates: 0
-- Materialized Work Items: 0
+- Materialized Work Items: 1
 - Remaining Work Item candidates: 0
 
 > Qué planeamos construir y por qué.
@@ -89,7 +107,7 @@ No active work items found.
 
 ## Artifacts and Ownership
 
-No artifacts declare code ownership yet.
+- WI-001 [feature] owns: src/config/site.ts, astro.config.mjs, src/layouts/Layout.astro, src/shared/NavBar.astro, src/components/sections/HeroSection.astro, src/components/sections/ServiceCards.astro, src/components/sections/Technologies.astro, src/components/sections/Portfolio.astro, src/components/sections/DemoLab.astro, src/components/sections/Footer.astro, src/components/react/*.tsx, src/pages/demos/index.astro
 
 ## Skills
 
@@ -114,14 +132,11 @@ Read full skill definitions in `knowledge/skills/` or via the Kaddo MCP server (
 - Bootstrap baseline is incomplete.
 - Missing business knowledge.
 - Missing product knowledge.
-No work items found.
 
 
 ### Metadata Health
 
-- `knowledge/delivery/roadmap.md`: Missing `generated_by` in frontmatter.
-
-- `knowledge/delivery/roadmap.md`: Missing `template_version` in frontmatter.
+- `knowledge/delivery/work-items/WI-001.md`: Legacy status `done` detected. Canonical status is `completed`.
 
 ## Recommended Agent Handoff
 

@@ -3,6 +3,7 @@
  * Contact Section — wraps the React ContactForm island.
  */
 import ContactForm from "../react/ContactForm";
+import { siteConfig } from "../../config/site";
 ---
 
 <section id="contacto" class="relative overflow-hidden bg-slate-950 py-24 sm:py-32">
@@ -29,7 +30,7 @@ import ContactForm from "../react/ContactForm";
             </div>
             <div>
               <h4 class="text-sm font-bold text-white">Email</h4>
-              <p class="mt-1 text-sm text-slate-400">contacto@ruraykahuaski.com</p>
+              <p class="mt-1 text-sm text-slate-400">{siteConfig.contact.email}</p>
             </div>
           </div>
 
@@ -39,7 +40,7 @@ import ContactForm from "../react/ContactForm";
             </div>
             <div>
               <h4 class="text-sm font-bold text-white">Tiempo de respuesta</h4>
-              <p class="mt-1 text-sm text-slate-400">Menos de 24 horas hábiles</p>
+              <p class="mt-1 text-sm text-slate-400">{siteConfig.contact.responseTime}</p>
             </div>
           </div>
 
@@ -49,7 +50,7 @@ import ContactForm from "../react/ContactForm";
             </div>
             <div>
               <h4 class="text-sm font-bold text-white">Ubicación</h4>
-              <p class="mt-1 text-sm text-slate-400">Otavalo-Ecuador - Trabajo remoto disponible</p>
+              <p class="mt-1 text-sm text-slate-400">{siteConfig.contact.location}</p>
             </div>
           </div>
         </div>

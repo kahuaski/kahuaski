@@ -1,5 +1,7 @@
 ---
 type: roadmap
+generated_by: kaddo
+template_version: 2
 updated_at: 2026-12-25
 ---
 
@@ -9,12 +11,17 @@ updated_at: 2026-12-25
 
 ## Now
 
-- Adoptar Kaddo + Spec Kit como flujo estándar de conocimiento y especificación antes de implementar nuevas features.
+- Definir nuevo nombre de marca y dominio profesional en Vercel + redirección 301 desde `ruraykahuaski.com` (usando `src/config/site.ts`).
 
 ## Next
 
-- Documentar decisiones arquitectónicas (ADRs) y estándares de componentes Astro/React.
+- Conectar `ContactForm` con envío real de notificaciones (Resend / webhook / WhatsApp directo) en `WI-002`.
 
 ## Later
 
-- Ampliar el laboratorio de demos interactivas (`/demos`) usando el pipeline Spec Kit alimentado por el Context Pack de Kaddo.
+- Documentar ADRs de arquitectura y estándares de componentes Astro/React.
+- Incorporar analítica de conversión y pruebas automatizadas de UI.
+
+## Completed
+
+- **WI-001 (Done):** Rebranding modular de estudio Full Stack (`src/config/site.ts`), stack real con Next.js/Vercel, portafolio con proyectos reales de Vercel (**MarkEc**, **TranquiEnvíos**, **AOME Electric LLC**, **Radio Mushuk Kawsay**, **Fintech**) y Demo Lab con 4 islas React.

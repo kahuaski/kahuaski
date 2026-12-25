@@ -1,11 +1,13 @@
 ---
+import { siteConfig } from "../config/site";
+
 const links = [
-  { href: "#inicio", label: "Inicio" },
-  { href: "#servicios", label: "Servicios" },
-  { href: "#demos", label: "Demo Lab" },
-  { href: "#portafolio", label: "Portafolio" },
-  { href: "#tecnologias", label: "Tech" },
-  { href: "#contacto", label: "Contacto" },
+  { href: "/#inicio", label: "Inicio" },
+  { href: "/#servicios", label: "Servicios" },
+  { href: "/#demos", label: "Demo Lab" },
+  { href: "/#portafolio", label: "Portafolio" },
+  { href: "/#tecnologias", label: "Stack" },
+  { href: "/#contacto", label: "Contacto" },
 ];
 ---
 
@@ -13,8 +15,8 @@ const links = [
 	<div class="mx-auto flex max-w-7xl items-center justify-between">
 		<!-- Brand -->
 		<a href="/" class="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
-			<img src="/kahuaski.ico" alt="" class="h-7 w-7 rounded" />
-			Kahuaski
+			<img src={siteConfig.brand.logo} alt={siteConfig.brand.name} class="h-7 w-7 rounded" />
+			{siteConfig.brand.shortName}
 		</a>
 
 		<!-- Mobile toggle -->
@@ -36,7 +38,7 @@ const links = [
 				</a>
 			))}
 			<a
-				href="#contacto"
+				href="/#contacto"
 				class="ml-3 rounded-full bg-gradient-to-r from-red-500 to-orange-600 px-5 py-2 text-sm font-bold text-white shadow-lg shadow-red-500/20 transition hover:shadow-red-500/40"
 			>
 				Cotizar
@@ -52,7 +54,7 @@ const links = [
 			</a>
 		))}
 		<a
-			href="#contacto"
+			href="/#contacto"
 			class="mt-2 rounded-full bg-gradient-to-r from-red-500 to-orange-600 px-5 py-2.5 text-center text-sm font-bold text-white"
 		>
 			Cotizar
@@ -70,4 +72,3 @@ const links = [
 		});
 	}
 </script>
-

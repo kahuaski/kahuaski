@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generatedAt": "2026-12-25T20:40:19.977Z",
+  "generatedAt": "2026-12-25T21:07:10.903Z",
   "project": {
     "name": "webkahuaski",
     "state": "pre-ai",
@@ -31,10 +31,67 @@
     "inventoryAvailable": true,
     "workItems": [],
     "activeWorkItems": [],
-    "completedWorkItems": [],
+    "completedWorkItems": [
+      {
+        "id": "WI-001",
+        "type": "feature",
+        "title": "Rebranding modular de estudio Full Stack, stack real, portafolio Vercel y Demo Lab ampliado",
+        "status": "done",
+        "lifecycle": "completed",
+        "knowledgeLevel": "",
+        "domains": [],
+        "source": {
+          "type": "unknown",
+          "inferred": true,
+          "reason": "No source metadata found."
+        },
+        "implementationStatus": "not-assessed",
+        "validationStatus": "not-assessed",
+        "releaseStatus": "not-assessed"
+      }
+    ],
     "archivedWorkItems": [],
-    "allWorkItems": [],
-    "artifacts": []
+    "allWorkItems": [
+      {
+        "id": "WI-001",
+        "type": "feature",
+        "title": "Rebranding modular de estudio Full Stack, stack real, portafolio Vercel y Demo Lab ampliado",
+        "status": "done",
+        "lifecycle": "completed",
+        "knowledgeLevel": "",
+        "domains": [],
+        "source": {
+          "type": "unknown",
+          "inferred": true,
+          "reason": "No source metadata found."
+        },
+        "implementationStatus": "not-assessed",
+        "validationStatus": "not-assessed",
+        "releaseStatus": "not-assessed"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "WI-001",
+        "type": "feature",
+        "title": "Rebranding modular de estudio Full Stack, stack real, portafolio Vercel y Demo Lab ampliado",
+        "summary": "",
+        "codeGlobs": [
+          "src/config/site.ts",
+          "astro.config.mjs",
+          "src/layouts/Layout.astro",
+          "src/shared/NavBar.astro",
+          "src/components/sections/HeroSection.astro",
+          "src/components/sections/ServiceCards.astro",
+          "src/components/sections/Technologies.astro",
+          "src/components/sections/Portfolio.astro",
+          "src/components/sections/DemoLab.astro",
+          "src/components/sections/Footer.astro",
+          "src/components/react/*.tsx",
+          "src/pages/demos/index.astro"
+        ]
+      }
+    ]
   },
   "layers": [
     {
@@ -56,8 +113,9 @@
     },
     {
       "layer": "Delivery",
-      "status": "Partial",
+      "status": "Traceable",
       "detected": [
+        "WI-001.md",
         "roadmap.md",
         "spec-kit-workflow.md"
       ]
@@ -85,9 +143,9 @@
       }
     },
     "delivery": {
-      "status": "Partial",
+      "status": "Traceable",
       "artifacts": {
-        "knowledge/delivery/roadmap.md": "weak"
+        "knowledge/delivery/roadmap.md": "useful"
       }
     }
   },
@@ -95,10 +153,10 @@
     "present": true,
     "initiatives": 0,
     "work_item_candidates": 0,
-    "materialized_work_items": 0,
+    "materialized_work_items": 1,
     "remaining_work_item_candidates": 0,
     "candidates": 0,
-    "materialized": 0,
+    "materialized": 1,
     "remaining": 0
   },
   "phase": {
@@ -130,8 +188,8 @@
     "ready_multirepo_wi_ids": [],
     "in_progress_work_items": 0,
     "blocked_work_items": 0,
-    "total_work_items": 0,
-    "ownership_coverage": "0/0",
+    "total_work_items": 1,
+    "ownership_coverage": "1/1",
     "remaining_work_item_candidates": 0,
     "decision_candidates": 0,
     "accepted_adrs": 0,
@@ -198,15 +256,15 @@
     }
   },
   "workItemSummary": {
-    "total": 0,
+    "total": 1,
     "active": 0,
     "draft": 0,
     "ready": 0,
     "in_progress": 0,
     "blocked": 0,
-    "completed": 0,
+    "completed": 1,
     "archived": 0,
-    "summary": "none"
+    "summary": "completed-only"
   },
   "deliveryMix": {},
   "external": [],
@@ -252,9 +310,9 @@
   "projectRoute": {
     "type": "pre-ai",
     "currentStep": "bootstrap",
-    "completed": 2,
-    "total": 13,
-    "progressPercent": 15,
+    "completed": 6,
+    "total": 14,
+    "progressPercent": 43,
     "steps": [
       {
         "id": "enable-kaddo",
@@ -314,25 +372,29 @@
       {
         "id": "create-work-source",
         "label": "Create or connect work source",
-        "status": "done",
+        "status": "warning",
         "evidence": [
-          "knowledge/delivery/roadmap.md"
-        ]
+          "Work Items with unknown source"
+        ],
+        "reason": "Some Work Items have no source metadata."
       },
       {
         "id": "materialize-work-item",
         "label": "Materialize first Work Item",
-        "status": "pending"
+        "status": "done",
+        "evidence": [
+          "knowledge/delivery/work-items/"
+        ]
       },
       {
         "id": "refine-work-item",
         "label": "Refine Work Item",
-        "status": "pending"
+        "status": "done"
       },
       {
         "id": "suggest-ownership",
         "label": "Suggest ownership",
-        "status": "pending"
+        "status": "done"
       },
       {
         "id": "resolve-adrs",
@@ -342,7 +404,7 @@
       {
         "id": "prepare-implementation",
         "label": "Prepare implementation",
-        "status": "pending"
+        "status": "done"
       },
       {
         "id": "run-guard",
@@ -352,36 +414,27 @@
       {
         "id": "capture-learning",
         "label": "Capture learning",
-        "status": "optional",
-        "reason": "Project is still in early discovery."
+        "status": "done"
       }
     ]
   },
   "metadataHealth": {
     "findings": [
       {
-        "file": "knowledge/delivery/roadmap.md",
-        "field": "generated_by",
-        "issue": "missing",
-        "detail": "Missing `generated_by` in frontmatter."
-      },
-      {
-        "file": "knowledge/delivery/roadmap.md",
-        "field": "template_version",
-        "issue": "missing",
-        "detail": "Missing `template_version` in frontmatter."
+        "file": "knowledge/delivery/work-items/WI-001.md",
+        "field": "status",
+        "issue": "inconsistent",
+        "detail": "Legacy status `done` detected. Canonical status is `completed`."
       }
     ],
-    "healthy": 0,
-    "drifted": 1
+    "healthy": 1,
+    "drifted": 0
   },
   "mappedModules": [],
   "moduleStatuses": {},
   "affectedModuleContexts": {},
   "isModuleRepo": false,
-  "missing": [
-    "No work items found."
-  ],
+  "missing": [],
   "handoff": {
     "recommendedAgents": [],
     "nextSteps": [

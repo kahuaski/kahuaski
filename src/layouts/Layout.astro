@@ -2,6 +2,19 @@
 import "../styles/tailwind.css";
 import NavBar from "../shared/NavBar.astro";
 import Footer from "../components/sections/Footer.astro";
+import { siteConfig } from "../config/site";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = siteConfig.seo.title,
+	description = siteConfig.seo.description,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).toString();
 ---
 
 <!doctype html>
@@ -9,16 +22,15 @@ import Footer from "../components/sections/Footer.astro";
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" href="/kahuaski.ico" />
-		<link rel="icon" type="image/svg+xml" href="/kahuaski.ico" />
-		<link rel="shortcut icon" href="/kahuaski.ico" />
+		<link rel="icon" href={siteConfig.brand.logo} />
+		<link rel="shortcut icon" href={siteConfig.brand.logo} />
 		<meta name="generator" content={Astro.generator} />
-		<title>Ruray Kahuaski | Ingeniería de Software | Fintech & E-commerce</title>
-		<meta name="description" content="Digitalizamos procesos financieros y comerciales con software a medida. Sistemas Web, Apps Móviles y Landing Pages de alta conversión. Especialistas en Score Crediticio, Dashboards y ERPs." />
-		<link rel="canonical" href="https://ruraykahuaski.com" />
-		<meta property="og:title" content="Ruray Kahuaski | Ingeniería de Software" />
-		<meta property="og:description" content="Digitalizamos procesos financieros y comerciales con software a medida." />
-		<meta property="og:url" content="https://ruraykahuaski.com" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:title" content={siteConfig.seo.ogTitle} />
+		<meta property="og:description" content={siteConfig.seo.ogDescription} />
+		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:type" content="website" />
 	</head>
 	<body class="min-h-screen bg-slate-950 text-slate-100 antialiased font-sans">
